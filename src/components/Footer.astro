@@ -1,0 +1,59 @@
+---
+import { SITE } from '../data/site';
+import { TOPICS } from '../data/topics';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="brand-link" style="margin-block-end: 0.75rem; display: inline-flex;">
+          <span class="brand-mark" aria-hidden="true">xG</span>
+          <span>{SITE.title}</span>
+        </a>
+        <p class="muted" style="font-size: 0.92rem; max-inline-size: 32ch; margin-block-end: 0.75rem;">
+          {SITE.motto}
+        </p>
+        <p class="muted" style="font-size: 0.86rem; max-inline-size: 36ch;">
+          Structured write-ups, scripts, and hardware reference docs accompanying the XtendedGreg YouTube channel.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Topics</h2>
+        <ul class="footer-list">
+          {TOPICS.map((t) => <li><a href={`/topics/${t.id}/`}>{t.name}</a></li>)}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-list">
+          <li><a href="/guides/">All Guides</a></li>
+          <li><a href="/series/">Series &amp; Tracks</a></li>
+          <li><a href="/videos/">Video Archive</a></li>
+          <li><a href="/tags/">Browse Tags</a></li>
+          <li><a href="/rss.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer-heading">Connect</h2>
+        <ul class="footer-list">
+          <li><a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube (@xtendedgreg)</a></li>
+          <li><a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href={SITE.streamlabsUrl} target="_blank" rel="noopener noreferrer">Tip Jar (Streamlabs)</a></li>
+          <li><a href={SITE.redditUrl} target="_blank" rel="noopener noreferrer">Reddit</a></li>
+          <li><a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href={SITE.twitterUrl} target="_blank" rel="noopener noreferrer">Twitter / X</a></li>
+          <li><a href="/about/#contact">Business Inquiries</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>{SITE.copyright}</span>
+      <span>Built statically with Astro &amp; Pagefind · Hosted on GitHub Pages</span>
+    </div>
+  </div>
+</footer>

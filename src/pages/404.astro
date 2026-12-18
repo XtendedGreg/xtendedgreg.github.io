@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found" noIndex>
+  <section class="section">
+    <div class="container not-found">
+      <p class="badge badge-gold">HTTP 404</p>
+      <h1 id="main-content" tabindex="-1">Signal Lost — Page Not Found</h1>
+      <p class="muted" style="max-inline-size: 50ch;">
+        The page you're looking for moved or doesn't exist yet. Try searching the guides library or jumping back to a topic hub.
+      </p>
+      <div class="not-found-actions">
+        <a href="/" class="btn btn-primary">Go Home</a>
+        <a href="/guides/" class="btn">All Guides</a>
+        <button type="button" class="btn" data-open-search>Search Site</button>
+        <a href="/videos/" class="btn">Video Archive</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-4);
+    padding-block: var(--space-12);
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+</style>

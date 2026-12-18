@@ -1,0 +1,320 @@
+---
+---
+
+<dialog id="search-dialog" class="search-dialog" closedby="any" aria-labelledby="search-dialog-title">
+  <div class="search-header">
+    <h1 id="search-dialog-title" class="visually-hidden">Search XtendedGreg guides and videos</h1>
+    <search class="search-form-wrap">
+      <label for="site-search-input" class="visually-hidden">Search guides, topics, commands, and videos</label>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="search-icon">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="site-search-input"
+        type="search"
+        placeholder="Search guides, Alpine, Docker, Hailo, FFmpeg, videos…"
+        autocomplete="off"
+        autofocus
+      />
+    </search>
+    <form method="dialog">
+      <button type="submit" class="icon-btn" aria-label="Close search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"></path>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="search-status" id="search-status" aria-live="polite">
+    Type to search all guides, scripts, and videos.
+  </div>
+
+  <ul id="search-results" class="search-results"></ul>
+
+  <div class="search-footer">
+    <span><kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</span>
+    <span id="search-engine-label">Instant Search</span>
+  </div>
+</dialog>
+
+<style>
+  .search-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .search-form-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .search-icon {
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  #site-search-input {
+    inline-size: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--text-heading);
+    font-size: 1.04rem;
+    outline: none;
+  }
+
+  #site-search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-status {
+    padding: var(--space-2) var(--space-5);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+  }
+
+  .search-results {
+    list-style: none;
+    padding: var(--space-3);
+    overflow-y: auto;
+    display: grid;
+    gap: var(--space-2);
+    max-block-size: min(55dvh, 28rem);
+  }
+
+  .search-results:empty {
+    display: none;
+  }
+
+  :global(.search-result-link) {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    text-decoration: none;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+  }
+
+  :global(.search-result-link:hover),
+  :global(.search-result-link:focus-visible) {
+    border-color: var(--accent-primary);
+    background-color: var(--bg-surface-hover);
+  }
+
+  :global(.search-result-title) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--text-heading);
+    font-size: 0.98rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  :global(.search-result-excerpt) {
+    margin-block-start: 0.25rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  :global(.search-result-excerpt mark) {
+    background-color: var(--accent-gold-bg);
+    color: var(--accent-gold);
+    padding: 0 0.15em;
+    border-radius: 3px;
+  }
+
+  :global(.search-result-meta) {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  .search-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-5);
+    border-block-start: 1px solid var(--border-subtle);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background-color: var(--bg-subtle);
+  }
+</style>
+
+<script>
+  interface SearchItem {
+    title: string;
+    url: string;
+    excerpt: string;
+    kind: string;
+    tags?: string[];
+  }
+
+  const dialog = document.getElementById('search-dialog') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('search-open-btn');
+  const input = document.getElementById('site-search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('search-results');
+  const statusEl = document.getElementById('search-status');
+  const engineLabel = document.getElementById('search-engine-label');
+
+  // Light-dismiss fallback where closedby is not supported
+  if (dialog && !('closedBy' in HTMLDialogElement.prototype)) {
+    const outside = (e: PointerEvent, d: HTMLDialogElement) => {
+      const r = d.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = outside(e, dialog);
+    });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e, dialog)) dialog.close();
+    });
+  }
+
+  let pagefind: any = null;
+  let fallbackIndex: SearchItem[] | null = null;
+  let initPromise: Promise<void> | null = null;
+
+  async function initSearch() {
+    if (initPromise) return initPromise;
+    initPromise = (async () => {
+      try {
+        const pfPath = '/pagefind/pagefind.js';
+        pagefind = await import(/* @vite-ignore */ pfPath);
+        if (pagefind?.init) await pagefind.init();
+        if (engineLabel) engineLabel.textContent = 'Powered by Pagefind';
+      } catch {
+        pagefind = null;
+        try {
+          const res = await fetch('/search-index.json');
+          if (res.ok) {
+            fallbackIndex = await res.json();
+            if (engineLabel) engineLabel.textContent = 'Quick Index';
+          }
+        } catch {
+          fallbackIndex = [];
+        }
+      }
+    })();
+    return initPromise;
+  }
+
+  function escapeHtml(text: string): string {
+    return text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function openSearch() {
+    if (!dialog) return;
+    dialog.showModal();
+    input?.focus();
+    initSearch();
+  }
+
+  openBtn?.addEventListener('click', openSearch);
+  document.addEventListener('click', (e) => {
+    const target = (e.target as HTMLElement)?.closest('[data-open-search]');
+    if (target) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target as HTMLElement)?.tagName;
+    const inInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    } else if (!inInput && e.key === '/' && !dialog?.open) {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  dialog?.addEventListener('close', () => {
+    dialog.returnValue = '';
+  });
+
+  let debounceTimer: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(debounceTimer);
+    debounceTimer = window.setTimeout(runSearch, 120);
+  });
+
+  async function runSearch() {
+    if (!input || !resultsEl || !statusEl) return;
+    const query = input.value.trim();
+    if (!query) {
+      resultsEl.innerHTML = '';
+      statusEl.textContent = 'Type to search all guides, scripts, and videos.';
+      return;
+    }
+
+    await initSearch();
+
+    if (pagefind) {
+      const search = await pagefind.search(query);
+      const sliced = search.results.slice(0, 12);
+      const items = await Promise.all(sliced.map((r: any) => r.data()));
+      statusEl.textContent = `${search.results.length} result${search.results.length === 1 ? '' : 's'} for “${query}”`;
+      resultsEl.innerHTML = items
+        .map((item: any) => {
+          const isGuide = item.url?.startsWith('/guides/');
+          const kind = isGuide ? 'Guide' : item.url?.startsWith('/videos/') ? 'Video' : 'Page';
+          return `<li>
+            <a class="search-result-link" href="${escapeHtml(item.url)}">
+              <div class="search-result-title">
+                <span>${escapeHtml(item.meta?.title || item.url)}</span>
+                <span class="search-result-meta">${kind}</span>
+              </div>
+              ${item.excerpt ? `<div class="search-result-excerpt">${item.excerpt}</div>` : ''}
+            </a>
+          </li>`;
+        })
+        .join('');
+    } else if (fallbackIndex) {
+      const q = query.toLowerCase();
+      const hits = fallbackIndex.filter(
+        (item) =>
+          item.title.toLowerCase().includes(q) ||
+          item.excerpt.toLowerCase().includes(q) ||
+          (item.tags ?? []).some((t) => t.toLowerCase().includes(q))
+      );
+      statusEl.textContent = `${hits.length} result${hits.length === 1 ? '' : 's'} for “${query}”`;
+      resultsEl.innerHTML = hits
+        .slice(0, 12)
+        .map(
+          (item) => `<li>
+            <a class="search-result-link" href="${escapeHtml(item.url)}">
+              <div class="search-result-title">
+                <span>${escapeHtml(item.title)}</span>
+                <span class="search-result-meta">${escapeHtml(item.kind)}</span>
+              </div>
+              <div class="search-result-excerpt">${escapeHtml(item.excerpt)}</div>
+            </a>
+          </li>`
+        )
+        .join('');
+    }
+  }
+</script>

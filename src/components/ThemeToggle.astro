@@ -1,0 +1,62 @@
+---
+---
+
+<button
+  type="button"
+  id="theme-toggle-btn"
+  class="icon-btn theme-toggle"
+  aria-label="Toggle color theme"
+>
+  <span class="icon-sun">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"></path>
+    </svg>
+    <span class="visually-hidden">Switch to light theme</span>
+  </span>
+  <span class="icon-moon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </svg>
+    <span class="visually-hidden">Switch to dark theme</span>
+  </span>
+</button>
+
+<script>
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  const btn = document.getElementById('theme-toggle-btn');
+
+  function getSystemScheme(): 'light' | 'dark' {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function getRenderedScheme(): 'light' | 'dark' {
+    const content = meta?.content;
+    if (content === 'dark' || content === 'light') return content;
+    return getSystemScheme();
+  }
+
+  btn?.addEventListener('click', () => {
+    if (!meta) return;
+    const current = getRenderedScheme();
+    const target: 'light' | 'dark' = current === 'dark' ? 'light' : 'dark';
+    const system = getSystemScheme();
+    try {
+      if (target === system) {
+        localStorage.removeItem('color-scheme');
+        meta.content = 'light dark';
+      } else {
+        localStorage.setItem('color-scheme', target);
+        meta.content = target;
+      }
+    } catch {
+      meta.content = target;
+    }
+  });
+
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'color-scheme' && meta) {
+      meta.content = e.newValue ?? 'dark';
+    }
+  });
+</script>

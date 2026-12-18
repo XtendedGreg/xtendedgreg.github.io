@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { slugifyTag } from '../../data/site';
+
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+
+const tagCounts = new Map<string, { label: string; slug: string; count: number }>();
+for (const g of allGuides) {
+  for (const raw of g.data.tags) {
+    const slug = slugifyTag(raw);
+    const existing = tagCounts.get(slug);
+    if (existing) existing.count += 1;
+    else tagCounts.set(slug, { label: raw, slug, count: 1 });
+  }
+}
+
+const tags = Array.from(tagCounts.values()).sort(
+  (a, b) => b.count - a.count || a.label.localeCompare(b.label)
+);
+---
+
+<BaseLayout
+  title="Tags"
+  description="Cross-reference index of technologies, hardware, tools, and protocols across all XtendedGreg guides."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1 id="main-content" tabindex="-1">Browse by Tag</h1>
+      <p class="section-subtitle">
+        {tags.length} cross-cutting tags linking guides across topics.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ul class="tag-cloud">
+        {
+          tags.map((t) => (
+            <li>
+              <a href={`/tags/${t.slug}/`} class="tag-pill-large">
+                <span>#{t.label}</span>
+                <span class="tag-count">{t.count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-10) var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+  }
+
+  .tag-cloud {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .tag-pill-large {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .tag-pill-large:any-link {
+    color: var(--text-primary);
+  }
+
+  .tag-pill-large:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-teal-bg);
+    color: var(--accent-primary);
+  }
+
+  .tag-count {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.45rem;
+    block-size: 1.45rem;
+    padding-inline: 0.35rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-subtle);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+</style>

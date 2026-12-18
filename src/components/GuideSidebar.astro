@@ -1,0 +1,151 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TOPICS } from '../data/topics';
+
+interface Props {
+  guides: CollectionEntry<'guides'>[];
+  currentSlug: string;
+  currentTopic: string;
+}
+
+const { guides, currentSlug, currentTopic } = Astro.props;
+---
+
+<nav class="guide-sidebar-nav" aria-label="Guides by topic">
+  <p class="sidebar-label">Browse Guides</p>
+  <div class="sidebar-topics">
+    {
+      TOPICS.map((topic) => {
+        const topicGuides = guides
+          .filter((g) => g.data.topic === topic.id)
+          .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+        const isCurrentTopic = topic.id === currentTopic;
+        return (
+          <details class="sidebar-group" open={isCurrentTopic}>
+            <summary class="sidebar-summary">
+              <span>{topic.shortName}</span>
+              <span class="sidebar-count">{topicGuides.length}</span>
+            </summary>
+            <ul class="sidebar-list">
+              {topicGuides.map((g) => (
+                <li>
+                  <a
+                    href={`/guides/${g.id}/`}
+                    class="sidebar-link"
+                    aria-current={g.id === currentSlug ? 'page' : undefined}
+                  >
+                    {g.data.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        );
+      })
+    }
+  </div>
+</nav>
+
+<style>
+  .sidebar-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-block-end: var(--space-3);
+  }
+
+  .sidebar-topics {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .sidebar-group {
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+  }
+
+  .sidebar-group[open] {
+    border-color: var(--border-subtle);
+    background-color: var(--bg-subtle);
+    padding-block-end: 0.35rem;
+  }
+
+  .sidebar-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 0.7rem;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-heading);
+    list-style: none;
+    border-radius: var(--radius-md);
+  }
+
+  .sidebar-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sidebar-summary::before {
+    content: '▸';
+    margin-inline-end: 0.45rem;
+    color: var(--accent-primary);
+    transition: transform 0.15s ease;
+    display: inline-block;
+  }
+
+  .sidebar-group[open] > .sidebar-summary::before {
+    transform: rotate(90deg);
+  }
+
+  .sidebar-summary > span:first-child {
+    margin-inline-end: auto;
+  }
+
+  .sidebar-summary:hover {
+    background-color: var(--bg-surface-hover);
+  }
+
+  .sidebar-count {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .sidebar-list {
+    list-style: none;
+    padding: 0 0.4rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .sidebar-link {
+    display: block;
+    padding: 0.32rem 0.55rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    line-height: 1.38;
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .sidebar-link:any-link {
+    color: var(--text-secondary);
+  }
+
+  .sidebar-link:hover {
+    background-color: var(--bg-surface-hover);
+    color: var(--text-heading);
+  }
+
+  .sidebar-link[aria-current='page'] {
+    background-color: var(--accent-teal-bg);
+    color: var(--accent-primary);
+    font-weight: 600;
+  }
+</style>

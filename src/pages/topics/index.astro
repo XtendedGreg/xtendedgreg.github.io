@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopicCard from '../../components/TopicCard.astro';
+import { TOPICS } from '../../data/topics';
+import videosData from '../../data/videos.json';
+
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title="Topics"
+  description="Explore XtendedGreg content organized into six core technical topic hubs."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1 id="main-content" tabindex="-1">Browse by Topic</h1>
+      <p class="section-subtitle">
+        Every guide, multi-part series, companion repository, and YouTube playlist rolls up into one of six topic hubs.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container card-grid-container">
+      <div class="topic-grid">
+        {
+          TOPICS.map((topic) => (
+            <TopicCard
+              topic={topic}
+              guideCount={allGuides.filter((g) => g.data.topic === topic.id).length}
+              videoCount={videosData.filter((v) => v.topic === topic.id).length}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-10) var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+  }
+</style>

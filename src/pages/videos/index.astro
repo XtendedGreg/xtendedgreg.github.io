@@ -1,0 +1,375 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TOPICS, TOPICS_BY_ID } from '../../data/topics';
+import videosData from '../../data/videos.json';
+
+const allPlaylists = Array.from(
+  new Set(videosData.flatMap((v) => v.playlists))
+).sort((a, b) => a.localeCompare(b));
+
+const guidedCount = videosData.filter((v) => Boolean(v.guideSlug)).length;
+---
+
+<BaseLayout
+  title="Video Archive"
+  description="Searchable archive of XtendedGreg long-form YouTube videos and livestreams with links to companion guides and GitHub repositories."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1 id="main-content" tabindex="-1">Video Archive</h1>
+      <p class="section-subtitle">
+        {videosData.length} long-form videos &amp; livestreams cataloged across {allPlaylists.length} playlists —
+        {guidedCount} linked directly to full written guides.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start: var(--space-6);">
+    <div class="container">
+      <search class="filter-panel" aria-label="Filter video archive">
+        <div class="filter-row">
+          <div class="filter-field filter-grow">
+            <label for="vid-q" class="filter-label">Search Videos</label>
+            <input
+              id="vid-q"
+              type="search"
+              placeholder="Search titles or descriptions…"
+              class="filter-input"
+            />
+          </div>
+
+          <div class="filter-field">
+            <label for="vid-topic" class="filter-label">Topic</label>
+            <select id="vid-topic" class="filter-select">
+              <option value="all">All topics</option>
+              {TOPICS.map((t) => <option value={t.id}>{t.name}</option>)}
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="vid-playlist" class="filter-label">Playlist</label>
+            <select id="vid-playlist" class="filter-select">
+              <option value="all">All playlists</option>
+              {allPlaylists.map((pl) => <option value={pl}>{pl}</option>)}
+            </select>
+          </div>
+
+          <label class="checkbox-pill">
+            <input type="checkbox" id="vid-guided-only" />
+            <span>Has written guide only</span>
+          </label>
+        </div>
+
+        <div class="filter-status-bar">
+          <span id="vid-count" aria-live="polite">Showing {videosData.length} of {videosData.length} videos</span>
+          <button type="button" id="vid-reset" class="btn" style="min-block-size: 2rem; font-size: 0.84rem; padding: 0.25rem 0.7rem;">
+            Reset filters
+          </button>
+        </div>
+      </search>
+
+      <div id="vid-grid" class="video-grid" style="margin-block-start: var(--space-6);">
+        {
+          videosData.map((v) => {
+            const topic = TOPICS_BY_ID[v.topic as keyof typeof TOPICS_BY_ID];
+            return (
+              <article
+                class="video-card surface-card"
+                data-topic={v.topic}
+                data-playlists={v.playlists.join('||')}
+                data-guided={v.guideSlug ? 'true' : 'false'}
+                data-text={`${v.title} ${v.summary}`.toLowerCase()}
+              >
+                <a
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="video-thumb-link"
+                  aria-label={`Watch on YouTube: ${v.title}`}
+                >
+                  <img
+                    src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`}
+                    alt=""
+                    width="480"
+                    height="360"
+                    loading="lazy"
+                  />
+                </a>
+
+                <div class="video-card-body">
+                  <div class="video-card-badges">
+                    {topic && (
+                      <a href={`/topics/${topic.id}/`} class="badge badge-accent" style="text-decoration: none;">
+                        {topic.shortName}
+                      </a>
+                    )}
+                    {v.guideSlug && <span class="badge badge-gold">Guide Available</span>}
+                    <time class="muted" style="font-size: 0.78rem; margin-inline-start: auto;">{v.published}</time>
+                  </div>
+
+                  <h2 class="video-card-title">
+                    <a href={v.url} target="_blank" rel="noopener noreferrer">{v.title}</a>
+                  </h2>
+
+                  {v.summary && <p class="video-card-summary">{v.summary}</p>}
+
+                  <div class="video-card-actions">
+                    {v.guideSlug && (
+                      <a href={`/guides/${v.guideSlug}/`} class="btn btn-primary" style="font-size: 0.86rem; min-block-size: 2.15rem; padding: 0.35rem 0.85rem;">
+                        Read Guide →
+                      </a>
+                    )}
+                    {v.githubRepo && (
+                      <a
+                        href={`https://github.com/${v.githubRepo}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-gold"
+                        style="font-size: 0.84rem; min-block-size: 2.15rem; padding: 0.35rem 0.75rem;"
+                      >
+                        Repo ↗
+                      </a>
+                    )}
+                    <a
+                      href={v.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn"
+                      style="font-size: 0.84rem; min-block-size: 2.15rem; padding: 0.35rem 0.75rem; margin-inline-start: auto;"
+                    >
+                      Watch ↗
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <p id="vid-empty" class="empty-state" hidden>
+        No videos match your current filters.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-10) var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+  }
+
+  .filter-panel {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .filter-field {
+    display: grid;
+    gap: 0.3rem;
+    min-inline-size: 10rem;
+  }
+
+  .filter-grow {
+    flex: 1 1 16rem;
+  }
+
+  .filter-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .filter-input,
+  .filter-select {
+    min-block-size: 2.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+  }
+
+  .checkbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2.4rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-canvas);
+    font-size: 0.88rem;
+    cursor: pointer;
+    accent-color: var(--accent-primary);
+  }
+
+  .filter-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .video-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .video-thumb-link {
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: #090814;
+  }
+
+  .video-thumb-link img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+
+  .video-card:hover .video-thumb-link img {
+    transform: scale(1.03);
+  }
+
+  .video-card-body {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+  }
+
+  .video-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .video-card-title {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .video-card-title a:any-link {
+    color: var(--text-heading);
+    text-decoration: none;
+  }
+
+  .video-card-title a:hover {
+    color: var(--accent-primary);
+  }
+
+  .video-card-summary {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.48;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .video-card-actions {
+    margin-block-start: auto;
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: var(--space-10);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    margin-block-start: var(--space-6);
+  }
+</style>
+
+<script>
+  const qEl = document.getElementById('vid-q') as HTMLInputElement | null;
+  const topicEl = document.getElementById('vid-topic') as HTMLSelectElement | null;
+  const plEl = document.getElementById('vid-playlist') as HTMLSelectElement | null;
+  const guidedEl = document.getElementById('vid-guided-only') as HTMLInputElement | null;
+  const resetEl = document.getElementById('vid-reset');
+  const countEl = document.getElementById('vid-count');
+  const emptyEl = document.getElementById('vid-empty');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('#vid-grid .video-card'));
+
+  const initParams = new URLSearchParams(window.location.search);
+  if (topicEl && initParams.get('topic')) topicEl.value = initParams.get('topic') || 'all';
+  if (plEl && initParams.get('playlist')) plEl.value = initParams.get('playlist') || 'all';
+  if (qEl && initParams.get('q')) qEl.value = initParams.get('q') || '';
+  if (guidedEl && initParams.get('guided') === '1') guidedEl.checked = true;
+
+  function apply() {
+    const q = (qEl?.value ?? '').trim().toLowerCase();
+    const topic = topicEl?.value ?? 'all';
+    const pl = plEl?.value ?? 'all';
+    const guidedOnly = Boolean(guidedEl?.checked);
+
+    let shown = 0;
+    cards.forEach((c) => {
+      const okTopic = topic === 'all' || c.dataset.topic === topic;
+      const okPl = pl === 'all' || (c.dataset.playlists || '').split('||').includes(pl);
+      const okGuided = !guidedOnly || c.dataset.guided === 'true';
+      const okQ = !q || (c.dataset.text || '').includes(q);
+      const ok = okTopic && okPl && okGuided && okQ;
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+
+    if (countEl) countEl.textContent = `Showing ${shown} of ${cards.length} videos`;
+    if (emptyEl) emptyEl.hidden = shown > 0;
+  }
+
+  [qEl, topicEl, plEl, guidedEl].forEach((el) => {
+    el?.addEventListener('input', apply);
+    el?.addEventListener('change', apply);
+  });
+
+  resetEl?.addEventListener('click', () => {
+    if (qEl) qEl.value = '';
+    if (topicEl) topicEl.value = 'all';
+    if (plEl) plEl.value = 'all';
+    if (guidedEl) guidedEl.checked = false;
+    apply();
+  });
+
+  apply();
+</script>

@@ -1,0 +1,397 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { TOPICS } from '../data/topics';
+import videosData from '../data/videos.json';
+import GuideCard from '../components/GuideCard.astro';
+import TopicCard from '../components/TopicCard.astro';
+
+const allGuides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
+const latestGuides = allGuides.slice(0, 6);
+const repoGuideCount = allGuides.filter((g) => g.data.sourceType === 'github-repo').length;
+
+// Group series
+const seriesMap = new Map<string, { id: string; title: string; guides: typeof allGuides }>();
+for (const g of allGuides) {
+  if (g.data.series) {
+    const existing = seriesMap.get(g.data.series.id);
+    if (existing) {
+      existing.guides.push(g);
+    } else {
+      seriesMap.set(g.data.series.id, {
+        id: g.data.series.id,
+        title: g.data.series.title,
+        guides: [g],
+      });
+    }
+  }
+}
+const seriesList = Array.from(seriesMap.values()).map((s) => ({
+  ...s,
+  guides: s.guides.sort((a, b) => (a.data.series?.part ?? 0) - (b.data.series?.part ?? 0)),
+}));
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-maze" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-brand-pill">
+        <span class="badge badge-gold">{SITE.motto}</span>
+      </div>
+
+      <h1 id="main-content" tabindex="-1" class="hero-title">
+        Practical Write-Ups, Project Guides &amp; Lab Reference
+      </h1>
+
+      <p class="hero-lead">
+        Companion documentation, copy-paste scripts, hardware pinouts, and deep-dive guides for
+        <strong>@XtendedGreg</strong> — organized so every topic stays easy to find as the library grows.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/guides/" class="btn btn-primary">Explore All Guides</a>
+        <button type="button" class="btn" data-open-search>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          Search Guides &amp; Videos
+        </button>
+        <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+          YouTube Channel ↗
+        </a>
+      </div>
+
+      <dl class="hero-stats" aria-label="Library overview">
+        <div class="stat-card">
+          <dt>Written Guides</dt>
+          <dd>{allGuides.length}</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Companion Repos</dt>
+          <dd>{repoGuideCount}</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Topic Hubs</dt>
+          <dd>{TOPICS.length}</dd>
+        </div>
+        <div class="stat-card">
+          <dt>Cataloged Videos</dt>
+          <dd>{videosData.length}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Browse by Topic -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Browse by Topic</h2>
+          <p class="section-subtitle">
+            Structured hubs grouping written guides, multi-part series, companion repositories, and YouTube playlists.
+          </p>
+        </div>
+        <a href="/topics/" class="btn">View All Topics →</a>
+      </div>
+
+      <div class="card-grid-container">
+        <div class="topic-grid">
+          {
+            TOPICS.map((topic) => (
+              <TopicCard
+                topic={topic}
+                guideCount={allGuides.filter((g) => g.data.topic === topic.id).length}
+                videoCount={videosData.filter((v) => v.topic === topic.id).length}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Guides -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Featured Guides</h2>
+          <p class="section-subtitle">
+            Flagship project builds, architecture deep dives, and essential reference docs.
+          </p>
+        </div>
+        <a href="/guides/" class="btn">Browse All {allGuides.length} Guides →</a>
+      </div>
+
+      <div class="card-grid">
+        {featuredGuides.map((g) => <GuideCard guide={g} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Series -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Multi-Part Series &amp; Tracks</h2>
+          <p class="section-subtitle">
+            Step-by-step ordered guides for building full systems from scratch.
+          </p>
+        </div>
+        <a href="/series/" class="btn">All Series →</a>
+      </div>
+
+      <div class="series-grid">
+        {
+          seriesList.map((s) => (
+            <article class="surface-card series-summary-card">
+              <div class="series-summary-top">
+                <span class="badge badge-gold">{s.guides.length} Parts</span>
+              </div>
+              <h3>
+                <a href={`/guides/${s.guides[0].id}/`}>{s.title}</a>
+              </h3>
+              <ol class="series-preview-list">
+                {s.guides.slice(0, 4).map((g, idx) => (
+                  <li>
+                    <a href={`/guides/${g.id}/`}>
+                      <span class="muted">{idx + 1}.</span> {g.data.title}
+                    </a>
+                  </li>
+                ))}
+                {s.guides.length > 4 && (
+                  <li class="muted">+ {s.guides.length - 4} more parts →</li>
+                )}
+              </ol>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Guides -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Latest Guides</h2>
+          <p class="section-subtitle">
+            Recently published write-ups and updated companion documentation.
+          </p>
+        </div>
+        <a href="/rss.xml" class="btn">RSS Feed</a>
+      </div>
+
+      <div class="card-grid">
+        {latestGuides.map((g) => <GuideCard guide={g} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Channel CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <div class="cta-banner-media">
+          <img
+            src="/images/web-banner.png"
+            alt="XtendedGreg channel banner"
+            width="1200"
+            height="250"
+            loading="lazy"
+          />
+        </div>
+        <div class="cta-banner-body">
+          <div>
+            <h2>Watch, Read, Build &amp; Explore</h2>
+            <p class="muted" style="margin-block-start: var(--space-2); max-inline-size: 56ch;">
+              Browse all {videosData.length} cataloged long-form videos and livestreams—with direct links to
+              companion guides and GitHub repos wherever available.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="/videos/" class="btn btn-primary">Browse Video Archive</a>
+            <a href="/about/" class="btn">About &amp; Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3rem, 2.2rem + 4vw, 5.25rem);
+    border-block-end: 1px solid var(--border-subtle);
+    background:
+      radial-gradient(ellipse 65% 55% at 15% 15%, var(--bg-hero-glow), transparent 65%),
+      radial-gradient(ellipse 60% 60% at 85% 20%, var(--bg-hero-indigo), transparent 70%),
+      var(--bg-canvas);
+  }
+
+  .hero-maze {
+    position: absolute;
+    inset: 0;
+    opacity: light-dark(0.08, 0.14);
+    background-image:
+      linear-gradient(to right, var(--accent-primary) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--accent-primary) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .hero-title {
+    max-inline-size: 22ch;
+    font-size: clamp(2.15rem, 1.45rem + 3vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-lead {
+    font-size: clamp(1.02rem, 0.96rem + 0.3vw, 1.2rem);
+    color: var(--text-secondary);
+    max-inline-size: 62ch;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: var(--space-4);
+    inline-size: 100%;
+    max-inline-size: 48rem;
+    margin-block-start: var(--space-4);
+  }
+
+  .stat-card {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .stat-card dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .stat-card dd {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-block-start: 0.15rem;
+  }
+
+  .section-alt {
+    background-color: var(--bg-subtle);
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .series-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .series-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .series-summary-card h3 a:any-link {
+    color: var(--text-heading);
+    text-decoration: none;
+  }
+
+  .series-summary-card h3 a:hover {
+    color: var(--accent-primary);
+  }
+
+  .series-preview-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .series-preview-list a:any-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .series-preview-list a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .cta-banner {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cta-banner-media {
+    background-color: var(--brand-indigo);
+    max-block-size: 12rem;
+    overflow: hidden;
+  }
+
+  .cta-banner-media img {
+    inline-size: 100%;
+    block-size: auto;
+    object-fit: cover;
+  }
+
+  .cta-banner-body {
+    padding: var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  .cta-banner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { slugifyTag } from '../../data/site';
+
+export async function getStaticPaths() {
+  const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+  const tagMap = new Map<string, { label: string; guides: typeof allGuides }>();
+
+  for (const g of allGuides) {
+    for (const raw of g.data.tags) {
+      const slug = slugifyTag(raw);
+      const entry = tagMap.get(slug);
+      if (entry) entry.guides.push(g);
+      else tagMap.set(slug, { label: raw, guides: [g] });
+    }
+  }
+
+  return Array.from(tagMap.entries()).map(([slug, { label, guides }]) => ({
+    params: { tag: slug },
+    props: {
+      label,
+      guides: guides.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()),
+    },
+  }));
+}
+
+const { label, guides } = Astro.props;
+---
+
+<BaseLayout
+  title={`Tag: #${label}`}
+  description={`All XtendedGreg guides tagged with #${label}.`}
+>
+  <section class="page-header">
+    <div class="container">
+      <p style="font-size: 0.88rem; margin-block-end: var(--space-3);"><a href="/tags/">← All Tags</a></p>
+      <h1 id="main-content" tabindex="-1">#{label}</h1>
+      <p class="section-subtitle">
+        {guides.length} guide{guides.length === 1 ? '' : 's'} tagged with <code>{label}</code>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid">
+        {guides.map((g) => <GuideCard guide={g} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-8) var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+  }
+</style>

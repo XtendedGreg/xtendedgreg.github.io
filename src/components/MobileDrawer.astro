@@ -1,0 +1,207 @@
+---
+import { SITE } from '../data/site';
+import { TOPICS } from '../data/topics';
+
+const pathname = Astro.url.pathname;
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/guides/', label: 'Guides' },
+  { href: '/topics/', label: 'Topics' },
+  { href: '/series/', label: 'Series' },
+  { href: '/videos/', label: 'Video Archive' },
+  { href: '/tags/', label: 'Tags' },
+  { href: '/about/', label: 'About' },
+];
+---
+
+<dialog class="drawer" id="mobile-drawer" aria-label="Site navigation">
+  <div class="drawer-scroller">
+    <nav class="drawer-sheet" aria-label="Mobile navigation">
+      <div class="drawer-head">
+        <a href="/" class="brand-link">
+          <span class="brand-mark" aria-hidden="true">xG</span>
+          <span>{SITE.title}</span>
+        </a>
+        <button
+          type="button"
+          id="drawer-close"
+          class="icon-btn"
+          aria-label="Close navigation menu"
+          autofocus
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <ul class="drawer-nav-list">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="drawer-link"
+                aria-current={pathname === link.href ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="drawer-section">
+        <p class="drawer-section-label">Topics</p>
+        <ul class="drawer-nav-list">
+          {
+            TOPICS.map((t) => (
+              <li>
+                <a href={`/topics/${t.id}/`} class="drawer-sublink">
+                  {t.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="drawer-footer">
+        <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="inline-size: 100%;">
+          YouTube Channel
+        </a>
+      </div>
+    </nav>
+  </div>
+</dialog>
+
+<style>
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-end: var(--space-4);
+    border-block-end: 1px solid var(--border-subtle);
+    margin-block-end: var(--space-4);
+  }
+
+  .drawer-nav-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .drawer-link,
+  .drawer-sublink {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  .drawer-sublink {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    min-block-size: 2.4rem;
+  }
+
+  .drawer-link:hover,
+  .drawer-sublink:hover {
+    background-color: var(--bg-surface-hover);
+    color: var(--accent-primary);
+  }
+
+  .drawer-link[aria-current='page'] {
+    background-color: var(--accent-teal-bg);
+    color: var(--accent-primary);
+    font-weight: 600;
+  }
+
+  .drawer-section {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .drawer-section-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding-inline: 0.75rem;
+    margin-block-end: var(--space-2);
+  }
+
+  .drawer-footer {
+    margin-block-start: auto;
+    padding-block-start: var(--space-6);
+  }
+</style>
+
+<script>
+  const drawer = document.getElementById('mobile-drawer') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('drawer-open');
+  const closeBtn = document.getElementById('drawer-close');
+  const scroller = drawer?.querySelector('.drawer-scroller') as HTMLElement | null;
+  const sheet = drawer?.querySelector('.drawer-sheet') as HTMLElement | null;
+
+  if (drawer && openBtn && closeBtn && scroller && sheet) {
+    if (!CSS.supports('animation-timeline: scroll()')) {
+      scroller.addEventListener('scroll', () => {
+        const ratio = Math.max(0, Math.min(1, 1 - scroller.scrollLeft / Math.max(1, sheet.offsetWidth)));
+        drawer.style.setProperty('--drawer-backdrop', String(ratio));
+      });
+    }
+
+    async function openDrawer() {
+      if (!drawer || !scroller) return;
+      drawer.showModal();
+      if (!CSS.supports('scroll-initial-target', 'nearest')) {
+        scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'instant' as ScrollBehavior });
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      }
+      scroller.scrollTo({ left: 0, behavior: 'auto' });
+    }
+
+    function closeDrawer() {
+      if (!drawer || !scroller) return;
+      scroller.scrollTo({ left: scroller.offsetWidth, behavior: 'auto' });
+    }
+
+    const visibleThreshold = 1 / Math.max(1, window.innerWidth);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry || !drawer.open) return;
+        if (entry.intersectionRatio < visibleThreshold) {
+          drawer.close();
+          openBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (entry.intersectionRatio === 1) {
+          openBtn.setAttribute('aria-expanded', 'true');
+        }
+      },
+      { root: drawer, threshold: [visibleThreshold, 1] }
+    );
+    observer.observe(sheet);
+
+    openBtn.addEventListener('click', openDrawer);
+    closeBtn.addEventListener('click', closeDrawer);
+    drawer.addEventListener('click', (event) => {
+      if (!sheet.contains(event.target as Node)) closeDrawer();
+    });
+    drawer.addEventListener('cancel', (event) => {
+      if (event.cancelable) {
+        event.preventDefault();
+        closeDrawer();
+      }
+    });
+  }
+</script>

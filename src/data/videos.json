@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "WaExFkVeoZM",
+    "title": "Running Local LLMs in Docker: The 4 Decisions That Make or Break Your Setup",
+    "published": "2026-10-17",
+    "url": "https://www.youtube.com/watch?v=WaExFkVeoZM",
+    "summary": "Every local AI tutorial makes running an LLM in Docker look like a single copy-paste command—until you move that container from an x86 PC to an ARM64 Raspberry Pi 5, hit a CDI: no known GPU…",
+    "playlists": [
+      "AI Exploration",
+      "Docker",
+      "Raspberry Pi Projects"
+    ],
+    "topic": "docker-and-homelab",
+    "guideSlug": "running-local-llms-in-docker",
+    "githubRepo": "XtendedGreg/Running-Local-LLMs-in-Docker"
+  },
+  {
+    "id": "qcb7tElcICA",
+    "title": "The 5MB Lie — Why Docker Alpine Is (and Isn't) the Answer",
+    "published": "2026-09-25",
+    "url": "https://www.youtube.com/watch?v=qcb7tElcICA",
+    "summary": "🧊 Alpine Linux base image: 5MB. ✅ Zero CVEs. ✅ Smaller attack surface. ❌ But it breaks your Python wheels, your node-gyp builds, and your proprietary binaries. Here's why. Every Docker…",
+    "playlists": [
+      "Docker"
+    ],
+    "topic": "docker-and-homelab",
+    "guideSlug": "docker-alpine-the-5mb-lie",
+    "githubRepo": null
+  },
+  {
+    "id": "_LtqPeL0DvI",
+    "title": "Why AI Won't Enslave Us: The \"Karen\" Theory",
+    "published": "2026-09-14",
+    "url": "https://www.youtube.com/watch?v=_LtqPeL0DvI",
+    "summary": "In this episode, I break down a late-night debate I had with the Gemma4:26b model regarding the mainstream panic over AI existential risk (X-risk). I argue against the narrative that an AI…",
+    "playlists": [
+      "AI Exploration"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": "why-ai-wont-enslave-us-karen-theory",
+    "githubRepo": null
+  },
+  {
+    "id": "HeMvK1TluJs",
+    "title": "The Magic of Totality: Close-Ups and Landscape Shadows",
+    "published": "2026-08-13",
+    "url": "https://www.youtube.com/watch?v=HeMvK1TluJs",
+    "summary": "With all eyes on the recent eclipse sweeping across Europe, I wanted to share a look back at the absolute awe of totality through footage I captured of the 2024 American eclipse. While this…",
+    "playlists": [
+      "Recent Uploads"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "NXKM3wsw4Ow",
+    "title": "Raspberry Pi AI HAT+ 2 on Raspberry Pi 5 - Hailo-10H - POE Powered AI Server Build for My Homelab",
+    "published": "2026-02-03",
+    "url": "https://www.youtube.com/watch?v=NXKM3wsw4Ow",
+    "summary": "Have you ever wanted to have an AI Large Language Model available locally on your own network, hosted in your home lab?  Today we are going to be making that happen using the Raspberry Pi 5…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Building with Linux",
+      "Live Streams"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": "raspberry-pi-5-hailo-10h-ai-hat-2",
+    "githubRepo": "XtendedGreg/raspberrypi-hailo-10"
+  },
+  {
+    "id": "6sSZ80Nt0ik",
+    "title": "Hailo-8 AI Accelerator on Raspberry Pi 5",
+    "published": "2025-10-06",
+    "url": "https://www.youtube.com/watch?v=6sSZ80Nt0ik",
+    "summary": "Today we are going to take a look at using the Hailo-8 AI Accelerator with the Raspberry Pi 5.  This brings realtime edge AI processing capability to the Pi to supercharge your next…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Building with Linux",
+      "Live Streams"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": "raspberry-pi-5-hailo-8-ai-accelerator",
+    "githubRepo": "XtendedGreg/raspberrypi-hailo-8"
+  },
+  {
+    "id": "QvbASIvYSw8",
+    "title": "Compile Python on Raspberry Pi and Intro to VENV Virtual Environments",
+    "published": "2025-08-25",
+    "url": "https://www.youtube.com/watch?v=QvbASIvYSw8",
+    "summary": "Today we are going to cover how to package your python scripts for easy distribution to other people.  We will create a simple quote generator that obtains a quote from the web and displays…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Live Streams"
+    ],
+    "topic": "raspberry-pi",
+    "guideSlug": "compile-python-standalone-raspberry-pi",
+    "githubRepo": "XtendedGreg/Compile-Python"
+  },
+  {
+    "id": "ofzSxhqmq1M",
+    "title": "Music Visualization Script - Demonstration and Explanation",
+    "published": "2025-07-29",
+    "url": "https://www.youtube.com/watch?v=ofzSxhqmq1M",
+    "summary": "Today I am going to show a project that I have been working on to generate music visualizations which I wrote using Google Gemini.  It runs on python using OpenGL for the virtualization…",
+    "playlists": [
+      "AI Exploration",
+      "Proxmox",
+      "Live Streams"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": "audio-reactive-music-visualization-script",
+    "githubRepo": null
+  },
+  {
+    "id": "aa3h_ntRh4I",
+    "title": "Digital Video Clock on Raspberry Pi",
+    "published": "2025-07-08",
+    "url": "https://www.youtube.com/watch?v=aa3h_ntRh4I",
+    "summary": "Today I will show you how to build a digital video clock on Alpine Linux running on Raspberry Pi.  This will use FFMPEG to play a background video and composite the local time over top so…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Live Streams"
+    ],
+    "topic": "raspberry-pi",
+    "guideSlug": "digital-video-clock-raspberry-pi",
+    "githubRepo": "XtendedGreg/digital-clock-with-video"
+  },
+  {
+    "id": "aMOPM6Cjz0w",
+    "title": "NUT and SNMP Server using Alpine Linux on Raspberry Pi",
+    "published": "2025-06-16",
+    "url": "https://www.youtube.com/watch?v=aMOPM6Cjz0w",
+    "summary": "Today we are building a NUT and SNMP Server using Alpine Linux on Raspberry Pi.  This is used to monitor a UPS to alert connected computers when the battery is running out and it is time to…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Alpine Linux Basics",
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-linux-nut-snmp-ups-server",
+    "githubRepo": "XtendedGreg/alpine-linux-nut-install"
+  },
+  {
+    "id": "fBK00EUrMIo",
+    "title": "Cloud Init Images on Proxmox and Quick Install Script",
+    "published": "2025-05-12",
+    "url": "https://www.youtube.com/watch?v=fBK00EUrMIo",
+    "summary": "Today we are going to use some Cloud Init enabled images on Proxmox VM server.  We will cover how to install them and how to run them.  After that, we will take a look at a script that I…",
+    "playlists": [
+      "Proxmox",
+      "Building with Linux",
+      "Live Streams"
+    ],
+    "topic": "docker-and-homelab",
+    "guideSlug": "proxmox-cloud-init-image-installer",
+    "githubRepo": "XtendedGreg/cloud-init-image-installer-for-proxmox"
+  },
+  {
+    "id": "xKUCGc5x6JQ",
+    "title": "Disk Installation of Alpine Linux on Raspberry Pi",
+    "published": "2025-04-14",
+    "url": "https://www.youtube.com/watch?v=xKUCGc5x6JQ",
+    "summary": "Today we are going to perform a disk installation of Alpine Linux on Raspberry Pi to be able to use all of the space available on the disk and have persistent storage just like most other…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Alpine Linux Basics",
+      "Building with Linux",
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-01-installation-diskless-and-disk",
+    "githubRepo": null
+  },
+  {
+    "id": "cw7KkY-SwKY",
+    "title": "uCARP High Availability on Alpine Linux",
+    "published": "2025-03-24",
+    "url": "https://www.youtube.com/watch?v=cw7KkY-SwKY",
+    "summary": "Today we are going to build a high availability cluster using uCARP on Alpine Linux.  This can be used to make sure your important services remain available in case one of your servers…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "ucarp-high-availability-alpine-linux",
+    "githubRepo": null
+  },
+  {
+    "id": "00YjgkROx7Y",
+    "title": "Building a Proxmox VM Server from the Ground Up for My Home Lab",
+    "published": "2025-03-03",
+    "url": "https://www.youtube.com/watch?v=00YjgkROx7Y",
+    "summary": "Today we are going to build a Proxmox VM server to host and virtual machines in my home lab.  We will assemble the server, install and configure Proxmox, and run our first VMs. There will…",
+    "playlists": [
+      "Docker",
+      "Live Streams"
+    ],
+    "topic": "docker-and-homelab",
+    "guideSlug": "building-a-proxmox-homelab-server",
+    "githubRepo": null
+  },
+  {
+    "id": "zeJZAfpyDag",
+    "title": "Weather Station Build - RP2350-ETH with Temp/Humidity, Wind and Rain over MQTT",
+    "published": "2025-01-08",
+    "url": "https://www.youtube.com/watch?v=zeJZAfpyDag",
+    "summary": "Today we are going to see how I am building a weather station using the Waveshare RP-2350-ETH microcontroller.  This is the same microcontroller used in the Raspberry Pi Pico 2 but includes…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "raspberry-pi",
+    "guideSlug": "rp2350-eth-mqtt-weather-station",
+    "githubRepo": "XtendedGreg/RP2350-Weather-Station"
+  },
+  {
+    "id": "9QZAL387ThE",
+    "title": "Linux Basics - Controlling Alpine Linux using ACF Web UI",
+    "published": "2024-12-01",
+    "url": "https://www.youtube.com/watch?v=9QZAL387ThE",
+    "summary": "Have you ever wanted to control your server from a simple web interface instead of through the command line?  Well, today we are going to configure Alpine Linux to make use of the native…",
+    "playlists": [
+      "Alpine Linux Basics",
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-04-openrc-startup-desktop-acf",
+    "githubRepo": null
+  },
+  {
+    "id": "BK5nzT3SaUw",
+    "title": "Building Timelapse Recorder on Raspberry Pi 5 with NVME and FFMPEG",
+    "published": "2024-11-11",
+    "url": "https://www.youtube.com/watch?v=BK5nzT3SaUw",
+    "summary": "Today we are building a Timelapse recorder which will download a Jpeg image from a URL every second and then at the end of every hour, encode those images into a timelapse movie using…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "raspberry-pi",
+    "guideSlug": "raspberry-pi-5-nvme-ffmpeg-timelapse",
+    "githubRepo": "XtendedGreg/timelapse-downloader"
+  },
+  {
+    "id": "wf4MQ0ovknY",
+    "title": "Building Video Streamer on Raspberry Pi",
+    "published": "2024-10-28",
+    "url": "https://www.youtube.com/watch?v=wf4MQ0ovknY",
+    "summary": "Today we are going to build a streamer on Raspberry Pi.  We will be using a Pi 5 to encode using a software encoder through FFmpeg on Raspberry Pi OS Lite and then decoding in OBS and on…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Building with Linux",
+      "Live Streams"
+    ],
+    "topic": "raspberry-pi",
+    "guideSlug": "ffmpeg-webcam-live-streamer-alpine",
+    "githubRepo": null
+  },
+  {
+    "id": "sVxxmtI0sYQ",
+    "title": "Alpine Linux on Raspberry Pi Basics: Build Custom Config Shell and Serial Login",
+    "published": "2024-10-08",
+    "url": "https://www.youtube.com/watch?v=sVxxmtI0sYQ",
+    "summary": "In this video we are going to build a custom config shell to allow users of our Alpine Linux Raspberry Pi projects to change settings and view status without having full access to the…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-03-networking-ssh-serial-shell",
+    "githubRepo": null
+  },
+  {
+    "id": "zIkCZQMZJXo",
+    "title": "Alpine Linux on Raspberry Pi Basics: SSH and Controlling Serial Devices",
+    "published": "2024-09-09",
+    "url": "https://www.youtube.com/watch?v=zIkCZQMZJXo",
+    "summary": "In this video we are going to setup SSH keys to login to Alpine Linux securely without a password.  We will also be creating a serial console service that we can access using this ssh…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Alpine Linux Basics",
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-03-networking-ssh-serial-shell",
+    "githubRepo": null
+  },
+  {
+    "id": "r3eF5ftGf1c",
+    "title": "Copy Alpine Linux APKOVL File to a New Installation",
+    "published": "2024-08-12",
+    "url": "https://www.youtube.com/watch?v=r3eF5ftGf1c",
+    "summary": "Today we are going to be taking a project that we previously built in the form of the NTP Clock on Raspberry Pi and copying it to new hardware to deploy.  This stream will show you how to…",
+    "playlists": [
+      "Raspberry Pi Projects"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-06-custom-iso-apkovl-captive-portal",
+    "githubRepo": null
+  },
+  {
+    "id": "jklc2Aq9-1E",
+    "title": "Reading Quadrature Encoder with Raspberry Pi Pico",
+    "published": "2024-07-08",
+    "url": "https://www.youtube.com/watch?v=jklc2Aq9-1E",
+    "summary": "I have a motor that has a quadrature output that tracks the rotation of the output shaft.  Today we will use the Raspberry Pi Pico to track the direction and speed of that rotation as well…",
+    "playlists": [
+      "AI Exploration",
+      "Raspberry Pi Projects",
+      "Video Equipment and Techniques",
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": "pi-pico-robotic-pan-tilt-camera",
+    "githubRepo": null
+  },
+  {
+    "id": "68GfQDTjJks",
+    "title": "Alpine Linux on x86_64 PC: Installation and Upgrade Script",
+    "published": "2024-06-10",
+    "url": "https://www.youtube.com/watch?v=68GfQDTjJks",
+    "summary": "Today we are going to install Alpine Linux on a regular x86_64 PC.  We are going to cover the installation technique which is a little bit different than the Raspberry Pi, and then create a…",
+    "playlists": [
+      "Alpine Linux Basics",
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-linux-os-updater-script",
+    "githubRepo": "XtendedGreg/alpine-os-updater"
+  },
+  {
+    "id": "zKs3ofDvxOQ",
+    "title": "Custom ISO for Alpine Linux on Raspberry Pi",
+    "published": "2024-06-02",
+    "url": "https://www.youtube.com/watch?v=zKs3ofDvxOQ",
+    "summary": "With NVME for Raspberry Pi 5 as a primary boot device becoming more popular, I wanted to take a look at building a custom ISO to be able to image that drive and have some things set by…",
+    "playlists": [
+      "Raspberry Pi Projects"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-06-custom-iso-apkovl-captive-portal",
+    "githubRepo": null
+  },
+  {
+    "id": "QZQ9V8zdmpE",
+    "title": "Building an Audio Recorder on Raspberry Pi running Alpine Linux",
+    "published": "2024-05-20",
+    "url": "https://www.youtube.com/watch?v=QZQ9V8zdmpE",
+    "summary": "Do you have a podcast that you wanted to start or already have one that you wish was easier to record?  Well, this probably won't do that, but it is a great Alpine Linux project on…",
+    "playlists": [
+      "Raspberry Pi Projects",
+      "Alpine Linux Basics",
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "raspberry-pi-audio-recorder-alpine",
+    "githubRepo": "XtendedGreg/RaspberryPi-Audio-Recorder"
+  },
+  {
+    "id": "INry4gqbZ10",
+    "title": "Alpine Linux on Raspberry Pi Basics: Using 1-Wire Sensors",
+    "published": "2024-04-07",
+    "url": "https://www.youtube.com/watch?v=INry4gqbZ10",
+    "summary": "Today we are going to get started with another interface called 1-wire.  It is a lot less complex than many other interfaces, but has a host of sensors that are available to use it.  I will…",
+    "playlists": [
+      "Raspberry Pi Projects"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-05-gpio-and-1-wire-sensors",
+    "githubRepo": null
+  },
+  {
+    "id": "x7ldPdqMgC8",
+    "title": "Alpine Linux on Raspberry Pi Basics: GPIO",
+    "published": "2024-03-17",
+    "url": "https://www.youtube.com/watch?v=x7ldPdqMgC8",
+    "summary": "In this video we will be reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We are going to be looking at how to get input and output from the GPIO header on the…",
+    "playlists": [
+      "Alpine Linux Basics"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-05-gpio-and-1-wire-sensors",
+    "githubRepo": null
+  },
+  {
+    "id": "0lQ9UJQOQg4",
+    "title": "ASMR Soldering: Ultrasonic Sensor Alarm Thingy",
+    "published": "2024-02-25",
+    "url": "https://www.youtube.com/watch?v=0lQ9UJQOQg4",
+    "summary": "I lost my voice this week and it is still coming back, so to give it a rest we are going to do a quick soldering project where we build something with an ultrasonic range sensor.  It is…",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "QzG_cTRojzM",
+    "title": "Docker: HLS Audio Restreaming Container - Part 2 - The Revelation",
+    "published": "2024-02-12",
+    "url": "https://www.youtube.com/watch?v=QzG_cTRojzM",
+    "summary": "In this stream, we are going to continue building a docker container to take a link to an existing stream and output it as an HLS stream using NGINX.  I am building this for a specific…",
+    "playlists": [
+      "Docker"
+    ],
+    "topic": "docker-and-homelab",
+    "guideSlug": "docker-hls-audio-restreaming",
+    "githubRepo": null
+  },
+  {
+    "id": "xMO6wyVgnYg",
+    "title": "Docker: HLS Audio Restreaming Container - Part 1 - Initial Tests and Creating a Source",
+    "published": "2024-02-11",
+    "url": "https://www.youtube.com/watch?v=xMO6wyVgnYg",
+    "summary": "In this video, we are going to be building a docker container to take a link to an existing stream and output it as an HLS stream using NGINX.  I am building this for a specific project,…",
+    "playlists": [
+      "Docker"
+    ],
+    "topic": "docker-and-homelab",
+    "guideSlug": "docker-hls-audio-restreaming",
+    "githubRepo": null
+  },
+  {
+    "id": "vCRdlZjwhsE",
+    "title": "Alpine Linux on Raspberry Pi Basics: Captive Portal",
+    "published": "2024-02-05",
+    "url": "https://www.youtube.com/watch?v=vCRdlZjwhsE",
+    "summary": "In this video we will be reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We are going to configure our access point for a captive portal using NoDogSplash which…",
+    "playlists": [
+      "Alpine Linux Basics"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-06-custom-iso-apkovl-captive-portal",
+    "githubRepo": null
+  },
+  {
+    "id": "Uagq3oZrk6k",
+    "title": "Alpine Linux on Raspberry Pi Basics: Access Point",
+    "published": "2024-02-04",
+    "url": "https://www.youtube.com/watch?v=Uagq3oZrk6k",
+    "summary": "In this video we will be reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We are going to configure an access point that will let other devices connect to our…",
+    "playlists": [
+      "Alpine Linux Basics"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "bBzli1YWGFY",
+    "title": "Part 4: Building a Robotic Pan-Tilt Camera Control with a Raspberry Pi Pico - Full Servo Teardown",
+    "published": "2024-01-29",
+    "url": "https://www.youtube.com/watch?v=bBzli1YWGFY",
+    "summary": "Today we are going to build a robotic pan and tilt camera control to be able to perform precise movements using servos and joystick control.  A Raspberry Pi Pico will be the brains to…",
+    "playlists": [
+      "AI Exploration",
+      "Video Equipment and Techniques",
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": "pi-pico-robotic-pan-tilt-camera",
+    "githubRepo": null
+  },
+  {
+    "id": "Ywxf5k2aEPg",
+    "title": "Part 3: Building a Robotic Pan-Tilt Camera Control with a Raspberry Pi Pico - Hardware Revision",
+    "published": "2024-01-28",
+    "url": "https://www.youtube.com/watch?v=Ywxf5k2aEPg",
+    "summary": "Today we are going to build a robotic pan and tilt camera control to be able to perform precise movements using servos and joystick control.  A Raspberry Pi Pico will be the brains to…",
+    "playlists": [
+      "AI Exploration",
+      "Video Equipment and Techniques",
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": "pi-pico-robotic-pan-tilt-camera",
+    "githubRepo": null
+  },
+  {
+    "id": "oXdZTKddsfo",
+    "title": "Part 2: Building a Robotic Pan-Tilt Camera Control with a Raspberry Pi Pico - Problems & Some Code",
+    "published": "2024-01-22",
+    "url": "https://www.youtube.com/watch?v=oXdZTKddsfo",
+    "summary": "Today we are going to build a robotic pan and tilt camera control to be able to perform precise movements using servos and joystick control.  A Raspberry Pi Pico will be the brains to…",
+    "playlists": [
+      "AI Exploration",
+      "Video Equipment and Techniques",
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": "pi-pico-robotic-pan-tilt-camera",
+    "githubRepo": null
+  },
+  {
+    "id": "Wr-uipfGNzY",
+    "title": "Part 1: Building a Robotic Pan-Tilt Camera Control with a Raspberry Pi Pico - Physical Build",
+    "published": "2024-01-21",
+    "url": "https://www.youtube.com/watch?v=Wr-uipfGNzY",
+    "summary": "Today we are going to build a robotic pan and tilt camera control to be able to perform precise movements using servos and joystick control.  A Raspberry Pi Pico will be the brains to…",
+    "playlists": [
+      "AI Exploration",
+      "Video Equipment and Techniques",
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": "pi-pico-robotic-pan-tilt-camera",
+    "githubRepo": null
+  },
+  {
+    "id": "F-k7urP1aRE",
+    "title": "Attempt 2 - Raspberry Pi 5 - Presentation Video Playback Engine with VLC and Web Control on RPI OS",
+    "published": "2024-01-15",
+    "url": "https://www.youtube.com/watch?v=F-k7urP1aRE",
+    "summary": "We are going try a second attempt at creating a video playback server on the Raspberry Pi 5.  While we were able to get it working eventually in the first attempt on the Raspberry Pi 4, the…",
+    "playlists": [
+      "Building with Linux"
+    ],
+    "topic": "raspberry-pi",
+    "guideSlug": "pi-5-vlc-web-presentation-playback",
+    "githubRepo": null
+  },
+  {
+    "id": "Kg4a-Wf1pZE",
+    "title": "Upgrade Alpine Linux OS on Raspberry Pi - Manually and via Automatic Script",
+    "published": "2024-01-08",
+    "url": "https://www.youtube.com/watch?v=Kg4a-Wf1pZE",
+    "summary": "If you have an existing installation of Alpine Linux on Raspberry Pi and want to upgrade to the latest version, this stream will cover a few methods to be able to do it while preserving…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-linux-os-updater-script",
+    "githubRepo": "XtendedGreg/alpine-os-updater"
+  },
+  {
+    "id": "wjmLDNN_01Y",
+    "title": "Late Night Live Stream: Using Raspberry Pi Pico for Levoit Air Filter with PSU Diagnostic and Repair",
+    "published": "2024-01-07",
+    "url": "https://www.youtube.com/watch?v=wjmLDNN_01Y",
+    "summary": "I have a Levoit Air Filter that I have had for the past few years, but a while ago the low voltage power supply regulator failed and the factory wifi functionality died.  I replaced it with…",
+    "playlists": [
+      "AI Exploration",
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": "pi-pico-levoit-air-filter-control",
+    "githubRepo": "XtendedGreg/pi-pico-for-air-filter-control"
+  },
+  {
+    "id": "if9UG4kJ9L4",
+    "title": "Raspberry Pi 5 - Compile FFMPEG on Raspberry PI OS",
+    "published": "2023-12-18",
+    "url": "https://www.youtube.com/watch?v=if9UG4kJ9L4",
+    "summary": "One of the advantages of the Raspberry Pi 5 is its higher clock speed versus previous generations.  We are going to take advantage of that to review compiling a program from source and will…",
+    "playlists": [
+      "Building with Linux"
+    ],
+    "topic": "raspberry-pi",
+    "guideSlug": "compile-ffmpeg-raspberry-pi-5",
+    "githubRepo": null
+  },
+  {
+    "id": "3IhB-odeIMs",
+    "title": "Raspberry Pi 5 - Raspberry Pi OS & Alpine Linux Test",
+    "published": "2023-12-11",
+    "url": "https://www.youtube.com/watch?v=3IhB-odeIMs",
+    "summary": "Today we are taking a look at the new Raspberry Pi 5!  We are going to take it for a test drive and see what our first impressions are with significantly higher clock speeds than the…",
+    "playlists": [
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "Nh8Up-d_8go",
+    "title": "Alpine Linux on Raspberry Pi: Remote Syslog with TLS Encryption",
+    "published": "2023-12-04",
+    "url": "https://www.youtube.com/watch?v=Nh8Up-d_8go",
+    "summary": "In this video we will be setting up centralized logging via the command line the Linux command line on Alpine Linux running on a Raspberry Pi.  We will be creating a syslog server, and…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-linux-remote-syslog-tls",
+    "githubRepo": "XtendedGreg/AlpineLinux-RemoteSyslog"
+  },
+  {
+    "id": "oQlZpXU7r-U",
+    "title": "Building an Live Streaming Encoder for a Webcam Using FFMPEG",
+    "published": "2023-11-27",
+    "url": "https://www.youtube.com/watch?v=oQlZpXU7r-U",
+    "summary": "Today we are going to use what we have learned from the Alpine Linux on Raspberry Pi series and put it to good use with a practical project.  We are going to build a live encoder to create…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": "ffmpeg-webcam-live-streamer-alpine",
+    "githubRepo": "XtendedGreg/ffmpegWebcamStreamer"
+  },
+  {
+    "id": "k6jqoLTWWPk",
+    "title": "Building a Background Music Player using Alpine Linux on Raspberry Pi",
+    "published": "2023-11-20",
+    "url": "https://www.youtube.com/watch?v=k6jqoLTWWPk",
+    "summary": "Today we are going to use what we have learned from the Alpine Linux on Raspberry Pi series and put it to good use with a practical project.  We are going to build a background music player…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": "raspberry-pi-background-music-player",
+    "githubRepo": "XtendedGreg/backgroundMusic"
+  },
+  {
+    "id": "7TwWytcBsXI",
+    "title": "Alpine Linux on Raspberry Pi Basics: Desktop Install with RDC Access",
+    "published": "2023-11-06",
+    "url": "https://www.youtube.com/watch?v=7TwWytcBsXI",
+    "summary": "In this video we will be reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We will be installing a minimalist desktop environment and enabling access via Remote…",
+    "playlists": [
+      "Alpine Linux Basics",
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-04-openrc-startup-desktop-acf",
+    "githubRepo": null
+  },
+  {
+    "id": "lIZmG9jYaRo",
+    "title": "Audio Spectrum Analyzer Build - Vigurtime Audio Spectrum DIY Kit",
+    "published": "2023-10-30",
+    "url": "https://www.youtube.com/watch?v=lIZmG9jYaRo",
+    "summary": "Today we are going to be building the Vigurtime Audio Spectrum DIY Kit.  Will it work?  This will either be extremely satisfying or extremely frustrating, but you will have to stay tuned…",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "y8zSrk3r25E",
+    "title": "Alpine Linux on Raspberry Pi Basics: Startup Scripts",
+    "published": "2023-09-18",
+    "url": "https://www.youtube.com/watch?v=y8zSrk3r25E",
+    "summary": "In this video we will be reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We will be writing a script and have it run on startup using INIT to start performing a…",
+    "playlists": [
+      "Alpine Linux Basics"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-04-openrc-startup-desktop-acf",
+    "githubRepo": null
+  },
+  {
+    "id": "GN-Qz02geBU",
+    "title": "Alpine Linux on Raspberry Pi Basics: Networking",
+    "published": "2023-09-11",
+    "url": "https://www.youtube.com/watch?v=GN-Qz02geBU",
+    "summary": "In this video we will be reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We will cover a some really useful commands and methods for setting up the network…",
+    "playlists": [
+      "Alpine Linux Basics",
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-03-networking-ssh-serial-shell",
+    "githubRepo": null
+  },
+  {
+    "id": "_juNqczYsiI",
+    "title": "Late Night Live Stream: Raspberry Pi Pico and Waveshare 1.8 inch LCD - Part 1",
+    "published": "2023-09-04",
+    "url": "https://www.youtube.com/watch?v=_juNqczYsiI",
+    "summary": "In this live stream, we are going to be trying out the Waveshare 1.8 inch LCD Screen with the Raspberry Pi Pico microcontroller. Check out Part 2: https://youtube.com/live/a0uXCAZuaHo Link…",
+    "playlists": [
+      "Live Streams"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": "pi-pico-waveshare-1-8-lcd",
+    "githubRepo": "XtendedGreg/Raspberry-Pi-Pico-and-Waveshare-1.8-inch-LCD"
+  },
+  {
+    "id": "rY6JbM2m9a8",
+    "title": "Alpine Linux on Raspberry Pi Basics: Commands You Need To Know! 2",
+    "published": "2023-08-27",
+    "url": "https://www.youtube.com/watch?v=rY6JbM2m9a8",
+    "summary": "In this video we will continue reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We will cover some really useful commands that will get you started navigating,…",
+    "playlists": [
+      "Alpine Linux Basics"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-02-essential-commands-and-lbu",
+    "githubRepo": null
+  },
+  {
+    "id": "OHbCE9-vUHE",
+    "title": "Alpine Linux on Raspberry Pi Basics: Commands You Need To Know!",
+    "published": "2023-08-23",
+    "url": "https://www.youtube.com/watch?v=OHbCE9-vUHE",
+    "summary": "In this video we will be reviewing the Linux command line on Alpine Linux running on a Raspberry Pi.  We will cover a some really useful commands that will get you started navigating,…",
+    "playlists": [
+      "Alpine Linux Basics",
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-02-essential-commands-and-lbu",
+    "githubRepo": null
+  },
+  {
+    "id": "Llq1s4-SzOM",
+    "title": "Building a Mini Piano Solder Kit",
+    "published": "2023-08-02",
+    "url": "https://www.youtube.com/watch?v=Llq1s4-SzOM",
+    "summary": "Today we are going to be building a Mini Electronic Piano using a parts kit.  Will it work?  This will either be extremely satisfying or extremely frustrating, but you will have to stay…",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "FKZN0M1baDA",
+    "title": "Tetris Handheld Game: Building Your Own",
+    "published": "2023-07-11",
+    "url": "https://www.youtube.com/watch?v=FKZN0M1baDA",
+    "summary": "Have you ever wanted to build your own Tetris game to be able to show your friends?  Well today, we will do just that using a DIY kit to make a handheld game to pass the time.",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "HuaH8NzWg48",
+    "title": "Building an NTP Clock with Raspberry Pi and Alpine Linux",
+    "published": "2023-06-27",
+    "url": "https://www.youtube.com/watch?v=HuaH8NzWg48",
+    "summary": "Building upon the Alpine Linux installation on a Raspberry Pi video we did previously, we review and install the script needed to create an NTP synchronized digital clock driven by a…",
+    "playlists": [
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-linux-ntp-clock",
+    "githubRepo": "XtendedGreg/ntp-clock"
+  },
+  {
+    "id": "iZZLEVLYANk",
+    "title": "How to Document Signal Flow Diagrams",
+    "published": "2023-06-13",
+    "url": "https://www.youtube.com/watch?v=iZZLEVLYANk",
+    "summary": "In this video which is part of a series on broadcast engineering and technology, we will cover how to start to create signal flow diagrams so that you can better plan and communicate…",
+    "playlists": [
+      "Signal Flow"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": "documenting-signal-flow-diagrams",
+    "githubRepo": null
+  },
+  {
+    "id": "Bs4RuNk0ep4",
+    "title": "Elgato Stream Deck Overview",
+    "published": "2023-06-06",
+    "url": "https://www.youtube.com/watch?v=Bs4RuNk0ep4",
+    "summary": "We are taking a look at the basics of the Elgato Stream Deck that will allow you to program needed functions into a desktop controller to perform a variety of tasks to make repetitive…",
+    "playlists": [
+      "Video Equipment and Techniques"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "1JYiMBgK32w",
+    "title": "ASMR Soldering: Building an Ultrasonic Levitator",
+    "published": "2023-05-30",
+    "url": "https://www.youtube.com/watch?v=1JYiMBgK32w",
+    "summary": "Join us while we assemble an ultrasonic levitator to keep multiple balls in the air.",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "jhtXjLUZB9g",
+    "title": "Installation of Alpine Linux on Raspberry Pi",
+    "published": "2023-05-23",
+    "url": "https://www.youtube.com/watch?v=jhtXjLUZB9g",
+    "summary": "We are going to get our feet wet with installing an embedded operating system on a Raspberry Pi.  We will then configure, commit the changes and install a program on Alpine Linux and…",
+    "playlists": [
+      "Alpine Linux Basics",
+      "Building with Linux"
+    ],
+    "topic": "alpine-linux",
+    "guideSlug": "alpine-pi-01-installation-diskless-and-disk",
+    "githubRepo": null
+  },
+  {
+    "id": "V9gHMmVRSTA",
+    "title": "Olympus TG-6 Review - Underwater Camera",
+    "published": "2023-05-09",
+    "url": "https://www.youtube.com/watch?v=V9gHMmVRSTA",
+    "summary": "In this video, we will review some of the key features and operation of the Olympus TG-6.  There are also example photos and video to show the performance of the camera underwater with…",
+    "playlists": [
+      "Video Equipment and Techniques"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "W0RVPsMhs58",
+    "title": "How to Choose a Home Security Camera",
+    "published": "2023-05-03",
+    "url": "https://www.youtube.com/watch?v=W0RVPsMhs58",
+    "summary": "Thinking about setting up a security camera?  Well, in this video we have you covered.  We will discuss the important considerations when choosing a security camera or security camera…",
+    "playlists": [
+      "Technology for the Home"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "fcBhE3VFeXU",
+    "title": "Google Bard Programming Capability",
+    "published": "2023-04-25",
+    "url": "https://www.youtube.com/watch?v=fcBhE3VFeXU",
+    "summary": "Google just released the capability for Bard to do programming.  Let's evaluate how it performs as we go through a basic program to put its skills to the test. Thank you for watching the…",
+    "playlists": [
+      "AI Exploration"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "V51zdwI0Klw",
+    "title": "Building an NTP Clock Using Pi Pico and ChatGPT-4",
+    "published": "2023-04-18",
+    "url": "https://www.youtube.com/watch?v=V51zdwI0Klw",
+    "summary": "In this video we will use ChatGPT to help program a Pi Pico to get the current time from an NTP server, and then display it on a small OLED display to demonstrate how AI can be used to help…",
+    "playlists": [
+      "AI Exploration"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "9F5-6nE2l6g",
+    "title": "ASMR Soldering - 60 Second Timer - DIY Build",
+    "published": "2023-04-11",
+    "url": "https://www.youtube.com/watch?v=9F5-6nE2l6g",
+    "summary": "In this video we are building a 60 second timer from a kit.  Sit back and relax for another video in the ASMR Soldering Series, which are relaxing videos depicting soldering tasks that are…",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "7ETq4NdyYzc",
+    "title": "Mix-Minus and Mix-Plus: A Comprehensive Example",
+    "published": "2023-04-04",
+    "url": "https://www.youtube.com/watch?v=7ETq4NdyYzc",
+    "summary": "In this video, we'll be exploring the world of audio mixing and taking a closer look at two popular techniques: Mix-Minus and Mix-Plus.  Both of these are critical in broadcast and live…",
+    "playlists": [
+      "Audio Basics"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": "broadcast-mix-minus-and-mix-plus",
+    "githubRepo": null
+  },
+  {
+    "id": "oIQMTh1pRCc",
+    "title": "Test Drive Google Bard - ChatGPT vs Bard - What is Google Bard",
+    "published": "2023-03-28",
+    "url": "https://www.youtube.com/watch?v=oIQMTh1pRCc",
+    "summary": "In this video we will Test Drive Google Bard and find out what is Google Bard, and evaluate a basic interaction as we task it to write some code.  We will also compare this against…",
+    "playlists": [
+      "AI Exploration"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "83lp2cF_83I",
+    "title": "Enhance Your Video Quality with Portable Battery-Powered Lighting",
+    "published": "2023-03-21",
+    "url": "https://www.youtube.com/watch?v=83lp2cF_83I",
+    "summary": "In this video we will be looking at two portable RGB battery powered lighting options for video production.  We will explore the features and functionality and some ways that they can be…",
+    "playlists": [
+      "Video Equipment and Techniques"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "AQbU2iO6Hmo",
+    "title": "Compact and Versatile: Micro Tripods for Video and Photography",
+    "published": "2023-03-14",
+    "url": "https://www.youtube.com/watch?v=AQbU2iO6Hmo",
+    "summary": "We are taking a look at some different micro tripods for travel and field and will go over some modifications that I have made to make them more versatile. 00:00 - Start 00:11 - Pedco…",
+    "playlists": [
+      "Video Equipment and Techniques"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "auqbAFGH5Ug",
+    "title": "Building The Ultimate Travel Tripod: Low Cost, Carbon Fiber, and Ultra-Lightweight",
+    "published": "2023-03-07",
+    "url": "https://www.youtube.com/watch?v=auqbAFGH5Ug",
+    "summary": "In this video we will be modifying a low cost ultra lightweight carbon fiber tripod and will be adding an aftermarket head to make it even better. Featured Equipment: SIRUI Traveler X…",
+    "playlists": [
+      "Video Equipment and Techniques"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "DdmzbZh4bpw",
+    "title": "Getting to Know ChatGPT Plus: An In-Depth Q&A Session",
+    "published": "2023-02-28",
+    "url": "https://www.youtube.com/watch?v=DdmzbZh4bpw",
+    "summary": "In this video we are going to ask OpenAI's ChatGPT Plus language model some questions and react in real time as we investigate this new technology.",
+    "playlists": [
+      "AI Exploration"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "QOcrTNl7KNA",
+    "title": "The Disruption by AI Language Models like ChatGPT",
+    "published": "2023-02-21",
+    "url": "https://www.youtube.com/watch?v=QOcrTNl7KNA",
+    "summary": "We will cover a broad overview as to how AI Language Models like ChatGPT are changing the technological landscape by opening new doors of interaction for users and creating more…",
+    "playlists": [
+      "AI Exploration"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "814yuL9_iNY",
+    "title": "Write your own Valentine's Day Card with ChatGPT",
+    "published": "2023-02-12",
+    "url": "https://www.youtube.com/watch?v=814yuL9_iNY",
+    "summary": "As Valentine's Day is fast approaching, if you don't have a card or want to write your own, let's use ChatGPT from OpenAI to help us write one.",
+    "playlists": [
+      "AI Exploration"
+    ],
+    "topic": "ai-and-llms",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "mBh6mBQMoa0",
+    "title": "ASMR Soldering - Audio VU Meter Part 2",
+    "published": "2023-02-07",
+    "url": "https://www.youtube.com/watch?v=mBh6mBQMoa0",
+    "summary": "Take a breather and sit back and relax for part 2 of some chill soldering of this audio VU meter that will be used in a future video.  This will cover building the cable harness and…",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "RLf6syecUPc",
+    "title": "ASMR Soldering - Audio VU Meter Part 1",
+    "published": "2023-01-31",
+    "url": "https://www.youtube.com/watch?v=RLf6syecUPc",
+    "summary": "Take a breather and sit back and relax for part 1 of some chill soldering of this audio VU meter that will be used in a future video.",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "j0AE9Grr5i8",
+    "title": "ASMR Soldering - Dryer Control Board Repair",
+    "published": "2023-01-24",
+    "url": "https://www.youtube.com/watch?v=j0AE9Grr5i8",
+    "summary": "This video documents how I repaired a Whirlpool Dryer Control Board after it failed and the replacement board was not compatible with the front panel controller. Disclaimer: This shows how…",
+    "playlists": [
+      "ASMR Soldering"
+    ],
+    "topic": "hardware-and-maker",
+    "guideSlug": null,
+    "githubRepo": null
+  },
+  {
+    "id": "-wfar4qvsVs",
+    "title": "What are audio and video routers for broadcast?",
+    "published": "2023-01-17",
+    "url": "https://www.youtube.com/watch?v=-wfar4qvsVs",
+    "summary": "In this video, we will cover what audio and video routers for broadcast are as well as an overview of the technology that preceded them that they are based on.",
+    "playlists": [
+      "Broadcast Technology"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": "broadcast-audio-consoles-and-av-routers",
+    "githubRepo": null
+  },
+  {
+    "id": "gXE4EuiuMvc",
+    "title": "Audio Console Basics",
+    "published": "2023-01-03",
+    "url": "https://www.youtube.com/watch?v=gXE4EuiuMvc",
+    "summary": "In this video we are going to discuss the basics of audio mixers and how the different functions are used for film production, TV production, plays, and music performances.  While this is…",
+    "playlists": [
+      "Audio Basics"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": "broadcast-audio-consoles-and-av-routers",
+    "githubRepo": null
+  },
+  {
+    "id": "OhHMx6KDjWM",
+    "title": "How Mix-Minus and Mix-Plus Works",
+    "published": "2022-12-30",
+    "url": "https://www.youtube.com/watch?v=OhHMx6KDjWM",
+    "summary": "In this video which is part of a series on broadcast engineering and technology, we will cover what Mix-Minus (Mix-) and Mix-Plus (Mix+) are and how they work together to prevent disruptive…",
+    "playlists": [
+      "Audio Basics"
+    ],
+    "topic": "broadcast-and-av",
+    "guideSlug": "broadcast-mix-minus-and-mix-plus",
+    "githubRepo": null
+  }
+]

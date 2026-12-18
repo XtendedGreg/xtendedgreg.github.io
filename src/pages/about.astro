@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { TOPICS } from '../data/topics';
+import videosData from '../data/videos.json';
+
+const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title="About"
+  description="About XtendedGreg, lab focus areas, business inquiries, support links, and how this documentation hub is organized."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1 id="main-content" tabindex="-1">About {SITE.title}</h1>
+      <p class="section-subtitle">{SITE.motto}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container about-layout">
+      <div class="prose">
+        <h2>What This Site Is</h2>
+        <p>
+          <strong>XtendedGreg</strong> explores practical technology hands-on—live on stream and in deep-dive videos—spanning
+          <strong>Edge AI &amp; local LLMs</strong>, <strong>Alpine Linux</strong>, <strong>Docker &amp; Proxmox homelabs</strong>,
+          <strong>Raspberry Pi &amp; RP2350 builds</strong>, <strong>broadcast audio/video engineering</strong>, and
+          <strong>electronics repair</strong>.
+        </p>
+        <p>
+          Instead of burying commands, wiring tables, and scripts inside YouTube descriptions, this site gathers every
+          companion repository, livestream walkthrough, and reference guide into a single searchable, statically hosted
+          knowledge base on GitHub Pages.
+        </p>
+
+        <h2>How Content Is Organized</h2>
+        <ul>
+          <li><strong><a href="/guides/">Guides ({allGuides.length})</a>:</strong> Full written walkthroughs, scripts, pinouts, and deep dives.</li>
+          <li><strong><a href="/topics/">Topics ({TOPICS.length})</a>:</strong> High-level hubs grouping related guides, playlists, and videos.</li>
+          <li><strong><a href="/series/">Series</a>:</strong> Ordered multi-part tracks with Previous/Next progression.</li>
+          <li><strong><a href="/videos/">Video Archive ({videosData.length})</a>:</strong> Searchable catalog of long-form uploads and livestreams linked back to guides.</li>
+          <li><strong><a href="/tags/">Tags</a>:</strong> Cross-cutting index by tool, protocol, and board.</li>
+        </ul>
+
+        <h2>Adding New Guides</h2>
+        <p>
+          Every guide is a plain Markdown file with typed YAML frontmatter under <code>src/content/guides/</code>.
+          Pushing to <code>main</code> automatically rebuilds the site, regenerates the Pagefind search index, updates the
+          RSS feed and sitemap, and publishes directly to GitHub Pages via GitHub Actions.
+        </p>
+      </div>
+
+      <aside class="about-aside">
+        <div class="surface-card" id="contact">
+          <h2 style="font-size: 1.25rem; margin-block-end: var(--space-3);">Connect &amp; Support</h2>
+          <p class="muted" style="font-size: 0.9rem; margin-block-end: var(--space-4);">
+            Questions, collaboration ideas, or sponsorship / business inquiries:
+          </p>
+          <div class="about-links">
+            <button
+              type="button"
+              id="business-email-btn"
+              class="btn btn-primary"
+              data-parts={JSON.stringify(SITE.emailParts)}
+            >
+              Business Inquiries (Email)
+            </button>
+            <a href={SITE.youtubeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+              YouTube Channel ↗
+            </a>
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="btn">
+              GitHub Profile ↗
+            </a>
+            <a href={SITE.streamlabsUrl} target="_blank" rel="noopener noreferrer" class="btn">
+              Put a Tip in the Jar (Streamlabs) ↗
+            </a>
+            <a href={SITE.redditUrl} target="_blank" rel="noopener noreferrer" class="btn">
+              Reddit ↗
+            </a>
+            <a href={SITE.instagramUrl} target="_blank" rel="noopener noreferrer" class="btn">
+              Instagram ↗
+            </a>
+            <a href={SITE.twitterUrl} target="_blank" rel="noopener noreferrer" class="btn">
+              Twitter / X ↗
+            </a>
+          </div>
+          <p id="email-hint" class="muted" style="font-size: 0.8rem; margin-block-start: var(--space-3);" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-10) var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+  }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  @media (max-width: 56rem) {
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .about-links {
+    display: grid;
+    gap: var(--space-2);
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('business-email-btn');
+  const hint = document.getElementById('email-hint');
+  btn?.addEventListener('click', () => {
+    try {
+      const parts: string[] = JSON.parse(btn.dataset.parts || '[]');
+      const addr = parts.join('');
+      if (hint) hint.textContent = `Opening mail client for ${addr}`;
+      window.location.href = `mailto:${addr}`;
+    } catch {
+      if (hint) hint.textContent = 'Unable to open email client.';
+    }
+  });
+</script>

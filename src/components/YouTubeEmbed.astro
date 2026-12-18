@@ -1,0 +1,159 @@
+---
+interface Props {
+  videoId: string;
+  title: string;
+  label?: string;
+}
+
+const { videoId, title, label = 'Companion Video' } = Astro.props;
+const thumbUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+---
+
+<figure class="yt-embed-figure">
+  <div class="yt-lite" data-video-id={videoId} data-video-title={title}>
+    <img
+      src={thumbUrl}
+      alt={`Video thumbnail for ${title}`}
+      width="480"
+      height="360"
+      loading="lazy"
+      class="yt-thumb"
+    />
+    <button
+      type="button"
+      class="yt-play-btn"
+      aria-label={`Play video: ${title}`}
+    >
+      <span class="yt-play-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5.14v14l11-7-11-7Z"></path>
+        </svg>
+      </span>
+      <span class="yt-play-label">Play Video</span>
+    </button>
+  </div>
+  <figcaption class="yt-caption">
+    <span>{label}: <strong>{title}</strong></span>
+    <a href={watchUrl} target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a>
+  </figcaption>
+</figure>
+
+<style>
+  .yt-embed-figure {
+    margin-block: var(--space-6);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--bg-surface);
+  }
+
+  .yt-lite {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: #090814;
+    overflow: hidden;
+  }
+
+  .yt-thumb {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    opacity: 0.88;
+  }
+
+  .yt-lite:hover .yt-thumb {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+
+  .yt-play-btn {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-2);
+    border: 0;
+    background: linear-gradient(180deg, rgba(11, 10, 26, 0.15) 0%, rgba(11, 10, 26, 0.55) 100%);
+    color: #ffffff;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .yt-play-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    border-radius: 50%;
+    background: rgba(32, 12, 104, 0.92);
+    border: 2px solid #f5c842;
+    color: #f5c842;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    transition: transform 0.18s ease, background-color 0.18s ease;
+  }
+
+  .yt-play-btn:hover .yt-play-icon {
+    transform: scale(1.08);
+    background: #006582;
+  }
+
+  .yt-play-label {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background: rgba(11, 10, 26, 0.78);
+    color: #f1f3fb;
+  }
+
+  .yt-lite :global(iframe) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    border: 0;
+  }
+
+  .yt-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    background-color: var(--bg-subtle);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .yt-caption strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt-lite').forEach((container) => {
+    const btn = container.querySelector('.yt-play-btn');
+    btn?.addEventListener('click', () => {
+      const id = container.dataset.videoId;
+      const title = container.dataset.videoTitle || 'YouTube video player';
+      if (!id) return;
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'eager';
+      container.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>

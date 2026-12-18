@@ -1,0 +1,294 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { TOPICS } from '../../data/topics';
+import { DIFFICULTY_LABELS, GUIDE_TYPE_LABELS, SOURCE_TYPE_LABELS } from '../../data/site';
+
+const allGuides = (await getCollection('guides', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="All Guides"
+  description="Filterable directory of XtendedGreg technical write-ups, project guides, deep dives, tutorial series, and reference docs."
+>
+  <section class="page-header">
+    <div class="container">
+      <h1 id="main-content" tabindex="-1">Guides Library</h1>
+      <p class="section-subtitle">
+        {allGuides.length} written guides synthesized from companion GitHub repositories, livestreams, and video series.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block-start: var(--space-6);">
+    <div class="container">
+      <search class="filter-panel" aria-label="Filter guides">
+        <div class="filter-row">
+          <div class="filter-field filter-grow">
+            <label for="guide-filter-q" class="filter-label">Keyword</label>
+            <input
+              id="guide-filter-q"
+              type="search"
+              placeholder="Filter by title, tag, command, or hardware…"
+              class="filter-input"
+            />
+          </div>
+
+          <div class="filter-field">
+            <label for="guide-filter-type" class="filter-label">Type</label>
+            <select id="guide-filter-type" class="filter-select">
+              <option value="all">All types</option>
+              {Object.entries(GUIDE_TYPE_LABELS).map(([k, v]) => <option value={k}>{v}</option>)}
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="guide-filter-diff" class="filter-label">Difficulty</label>
+            <select id="guide-filter-diff" class="filter-select">
+              <option value="all">All levels</option>
+              {Object.entries(DIFFICULTY_LABELS).map(([k, v]) => <option value={k}>{v}</option>)}
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="guide-filter-source" class="filter-label">Source</label>
+            <select id="guide-filter-source" class="filter-select">
+              <option value="all">All sources</option>
+              {Object.entries(SOURCE_TYPE_LABELS).map(([k, v]) => <option value={k}>{v}</option>)}
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="guide-sort" class="filter-label">Sort</label>
+            <select id="guide-sort" class="filter-select">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-pills-row" role="group" aria-label="Filter by topic">
+          <button type="button" class="filter-pill active" data-topic-filter="all" aria-pressed="true">
+            All Topics ({allGuides.length})
+          </button>
+          {
+            TOPICS.map((t) => {
+              const count = allGuides.filter((g) => g.data.topic === t.id).length;
+              return (
+                <button type="button" class="filter-pill" data-topic-filter={t.id} aria-pressed="false">
+                  {t.shortName} ({count})
+                </button>
+              );
+            })
+          }
+        </div>
+
+        <div class="filter-status-bar">
+          <span id="guides-count" aria-live="polite">Showing {allGuides.length} of {allGuides.length} guides</span>
+          <button type="button" id="guides-reset" class="btn" style="min-block-size: 2rem; font-size: 0.84rem; padding: 0.25rem 0.7rem;">
+            Reset filters
+          </button>
+        </div>
+      </search>
+
+      <div id="guides-grid" class="card-grid" style="margin-block-start: var(--space-6);">
+        {allGuides.map((g) => <GuideCard guide={g} />)}
+      </div>
+
+      <p id="guides-empty" class="empty-state" hidden>
+        No guides match your current filters. Try clearing a filter or searching with a broader term.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-10) var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+  }
+
+  .filter-panel {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .filter-field {
+    display: grid;
+    gap: 0.3rem;
+    min-inline-size: 8.5rem;
+  }
+
+  .filter-grow {
+    flex: 1 1 15rem;
+  }
+
+  .filter-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  .filter-input,
+  .filter-select {
+    min-block-size: 2.4rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 0.92rem;
+  }
+
+  .filter-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: var(--space-10);
+    color: var(--text-muted);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    margin-block-start: var(--space-6);
+  }
+</style>
+
+<script>
+  const qInput = document.getElementById('guide-filter-q') as HTMLInputElement | null;
+  const typeSel = document.getElementById('guide-filter-type') as HTMLSelectElement | null;
+  const diffSel = document.getElementById('guide-filter-diff') as HTMLSelectElement | null;
+  const srcSel = document.getElementById('guide-filter-source') as HTMLSelectElement | null;
+  const sortSel = document.getElementById('guide-sort') as HTMLSelectElement | null;
+  const resetBtn = document.getElementById('guides-reset');
+  const countEl = document.getElementById('guides-count');
+  const emptyEl = document.getElementById('guides-empty');
+  const grid = document.getElementById('guides-grid');
+  const topicBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-topic-filter]'));
+  const cards = Array.from(grid?.querySelectorAll<HTMLElement>('.guide-card') ?? []);
+
+  let activeTopic = 'all';
+
+  function loadFromUrl() {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('topic')) activeTopic = p.get('topic') || 'all';
+    if (qInput && p.get('q')) qInput.value = p.get('q') || '';
+    if (typeSel && p.get('type')) typeSel.value = p.get('type') || 'all';
+    if (diffSel && p.get('difficulty')) diffSel.value = p.get('difficulty') || 'all';
+    if (srcSel && p.get('source')) srcSel.value = p.get('source') || 'all';
+    if (sortSel && p.get('sort')) sortSel.value = p.get('sort') || 'newest';
+    syncTopicButtons();
+  }
+
+  function syncTopicButtons() {
+    topicBtns.forEach((b) => {
+      const on = b.dataset.topicFilter === activeTopic;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function applyFilters() {
+    const q = (qInput?.value ?? '').trim().toLowerCase();
+    const type = typeSel?.value ?? 'all';
+    const diff = diffSel?.value ?? 'all';
+    const src = srcSel?.value ?? 'all';
+    const sort = sortSel?.value ?? 'newest';
+
+    let visible = 0;
+    const sorted = [...cards].sort((a, b) => {
+      if (sort === 'oldest') return (a.dataset.date || '').localeCompare(b.dataset.date || '');
+      if (sort === 'title') return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+      return (b.dataset.date || '').localeCompare(a.dataset.date || '');
+    });
+
+    sorted.forEach((card) => {
+      grid?.appendChild(card);
+      const matchTopic = activeTopic === 'all' || card.dataset.topic === activeTopic;
+      const matchType = type === 'all' || card.dataset.type === type;
+      const matchDiff = diff === 'all' || card.dataset.difficulty === diff;
+      const matchSrc = src === 'all' || card.dataset.source === src;
+      const matchQ =
+        !q ||
+        (card.dataset.title || '').includes(q) ||
+        (card.dataset.desc || '').includes(q) ||
+        (card.dataset.tags || '').includes(q);
+      const show = matchTopic && matchType && matchDiff && matchSrc && matchQ;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} guides`;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+
+    // Persist to URL
+    const params = new URLSearchParams();
+    if (activeTopic !== 'all') params.set('topic', activeTopic);
+    if (q) params.set('q', q);
+    if (type !== 'all') params.set('type', type);
+    if (diff !== 'all') params.set('difficulty', diff);
+    if (src !== 'all') params.set('source', src);
+    if (sort !== 'newest') params.set('sort', sort);
+    const qs = params.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
+  }
+
+  topicBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTopic = btn.dataset.topicFilter || 'all';
+      syncTopicButtons();
+      applyFilters();
+    });
+  });
+
+  [qInput, typeSel, diffSel, srcSel, sortSel].forEach((el) => {
+    el?.addEventListener('input', applyFilters);
+    el?.addEventListener('change', applyFilters);
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    activeTopic = 'all';
+    if (qInput) qInput.value = '';
+    if (typeSel) typeSel.value = 'all';
+    if (diffSel) diffSel.value = 'all';
+    if (srcSel) srcSel.value = 'all';
+    if (sortSel) sortSel.value = 'newest';
+    syncTopicButtons();
+    applyFilters();
+  });
+
+  loadFromUrl();
+  applyFilters();
+</script>

@@ -1,0 +1,121 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TOPICS_BY_ID } from '../data/topics';
+import { DIFFICULTY_LABELS, GUIDE_TYPE_LABELS, formatDate } from '../data/site';
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  compact?: boolean;
+}
+
+const { guide, compact = false } = Astro.props;
+const topic = TOPICS_BY_ID[guide.data.topic];
+const href = `/guides/${guide.id}/`;
+const diffClass = `badge-${guide.data.difficulty}`;
+---
+
+<article
+  class={`guide-card surface-card ${compact ? 'guide-card-compact' : ''}`}
+  data-topic={guide.data.topic}
+  data-type={guide.data.type}
+  data-difficulty={guide.data.difficulty}
+  data-source={guide.data.sourceType}
+  data-title={guide.data.title.toLowerCase()}
+  data-desc={guide.data.description.toLowerCase()}
+  data-tags={guide.data.tags.join(' ').toLowerCase()}
+  data-date={guide.data.pubDate.toISOString().slice(0, 10)}
+>
+  <div class="guide-card-meta">
+    <a href={`/topics/${topic.id}/`} class="badge badge-accent">{topic.shortName}</a>
+    <span class={`badge ${diffClass}`}>{DIFFICULTY_LABELS[guide.data.difficulty]}</span>
+    {guide.data.githubRepo && <span class="badge badge-gold">Repo</span>}
+    {guide.data.series && <span class="badge">Pt. {guide.data.series.part}</span>}
+  </div>
+
+  <h3 class="guide-card-title">
+    <a href={href}>{guide.data.title}</a>
+  </h3>
+
+  {!compact && <p class="guide-card-desc">{guide.data.description}</p>}
+
+  <div class="guide-card-footer">
+    <span class="muted">{GUIDE_TYPE_LABELS[guide.data.type]}</span>
+    <time datetime={guide.data.pubDate.toISOString()} class="muted">
+      {formatDate(guide.data.pubDate)}
+    </time>
+  </div>
+</article>
+
+<style>
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    height: 100%;
+    position: relative;
+  }
+
+  .guide-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .guide-card-compact {
+    padding: var(--space-4);
+    gap: var(--space-2);
+  }
+
+  .guide-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .guide-card-meta a.badge {
+    text-decoration: none;
+    position: relative;
+    z-index: 2;
+  }
+
+  .guide-card-title {
+    font-size: 1.08rem;
+    line-height: 1.32;
+  }
+
+  .guide-card-title a:any-link {
+    color: var(--text-heading);
+    text-decoration: none;
+  }
+
+  .guide-card-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .guide-card:hover .guide-card-title a {
+    color: var(--accent-primary);
+  }
+
+  .guide-card-desc {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.52;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .guide-card-footer {
+    margin-block-start: auto;
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: 0.8rem;
+  }
+</style>

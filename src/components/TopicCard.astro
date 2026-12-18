@@ -1,0 +1,97 @@
+---
+import type { TopicMeta } from '../data/topics';
+
+interface Props {
+  topic: TopicMeta;
+  guideCount: number;
+  videoCount: number;
+}
+
+const { topic, guideCount, videoCount } = Astro.props;
+---
+
+<article
+  class="topic-card surface-card"
+  style={`--topic-accent-dark: ${topic.accentDark}; --topic-accent-light: ${topic.accentLight};`}
+>
+  <div class="topic-card-top">
+    <span class="topic-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d={topic.iconPath}></path>
+      </svg>
+    </span>
+    <div class="topic-counts">
+      <span class="badge">{guideCount} guide{guideCount === 1 ? '' : 's'}</span>
+      {videoCount > 0 && <span class="badge">{videoCount} video{videoCount === 1 ? '' : 's'}</span>}
+    </div>
+  </div>
+
+  <h3 class="topic-card-title">
+    <a href={`/topics/${topic.id}/`}>{topic.name}</a>
+  </h3>
+
+  <p class="topic-card-desc">{topic.description}</p>
+</article>
+
+<style>
+  .topic-card {
+    --topic-accent: light-dark(var(--topic-accent-light), var(--topic-accent-dark));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    position: relative;
+    border-block-start: 3px solid var(--topic-accent);
+  }
+
+  .topic-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--topic-accent);
+  }
+
+  .topic-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .topic-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.6rem;
+    block-size: 2.6rem;
+    border-radius: var(--radius-md);
+    background-color: color-mix(in oklab, var(--topic-accent) 14%, transparent);
+    color: var(--topic-accent);
+    border: 1px solid color-mix(in oklab, var(--topic-accent) 32%, transparent);
+    flex-shrink: 0;
+  }
+
+  .topic-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    justify-content: flex-end;
+  }
+
+  .topic-card-title a:any-link {
+    color: var(--text-heading);
+    text-decoration: none;
+  }
+
+  .topic-card-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .topic-card:hover .topic-card-title a {
+    color: var(--topic-accent);
+  }
+
+  .topic-card-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+</style>

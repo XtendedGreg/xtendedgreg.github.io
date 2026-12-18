@@ -1,0 +1,253 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import { TOPICS, type TopicMeta } from '../../data/topics';
+import videosData from '../../data/videos.json';
+
+export async function getStaticPaths() {
+  const allGuides = await getCollection('guides', ({ data }) => !data.draft);
+  return TOPICS.map((topic) => ({
+    params: { topic: topic.id },
+    props: { topic, allGuides },
+  }));
+}
+
+interface Props {
+  topic: TopicMeta;
+  allGuides: Awaited<ReturnType<typeof getCollection<'guides'>>>;
+}
+
+const { topic, allGuides } = Astro.props;
+const topicGuides = allGuides
+  .filter((g) => g.data.topic === topic.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const topicVideos = videosData.filter((v) => v.topic === topic.id);
+
+// Series inside this topic
+const seriesMap = new Map<string, { title: string; guides: typeof topicGuides }>();
+for (const g of topicGuides) {
+  if (g.data.series) {
+    const s = seriesMap.get(g.data.series.id);
+    if (s) s.guides.push(g);
+    else seriesMap.set(g.data.series.id, { title: g.data.series.title, guides: [g] });
+  }
+}
+const topicSeries = Array.from(seriesMap.values()).map((s) => ({
+  ...s,
+  guides: s.guides.sort((a, b) => (a.data.series?.part ?? 0) - (b.data.series?.part ?? 0)),
+}));
+---
+
+<BaseLayout title={topic.name} description={topic.description}>
+  <section
+    class="page-header"
+    style={`--topic-accent: light-dark(${topic.accentLight}, ${topic.accentDark});`}
+  >
+    <div class="container">
+      <p class="topic-crumb"><a href="/topics/">← All Topics</a></p>
+      <div class="topic-hero-head">
+        <span class="topic-hero-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d={topic.iconPath}></path>
+          </svg>
+        </span>
+        <h1 id="main-content" tabindex="-1">{topic.name}</h1>
+      </div>
+      <p class="section-subtitle">{topic.description}</p>
+
+      {topic.playlists.length > 0 && (
+        <div class="playlist-links">
+          <span class="muted" style="font-size: 0.84rem; font-weight: 600;">YouTube Playlists:</span>
+          {topic.playlists.map((pl) => (
+            <a
+              href={`https://www.youtube.com/playlist?list=${pl.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tag-chip"
+            >
+              ▶ {pl.title} ↗
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {topicSeries.length > 0 && (
+    <section class="section" style="padding-block-end: 0;">
+      <div class="container">
+        <h2 style="margin-block-end: var(--space-4);">Series in {topic.shortName}</h2>
+        <div class="card-grid">
+          {topicSeries.map((s) => (
+            <article class="surface-card">
+              <span class="badge badge-gold" style="margin-block-end: var(--space-2);">{s.guides.length} Parts</span>
+              <h3><a href={`/guides/${s.guides[0].id}/`} style="text-decoration: none; color: var(--text-heading);">{s.title}</a></h3>
+              <ol class="series-mini">
+                {s.guides.map((g, i) => (
+                  <li><a href={`/guides/${g.id}/`}>{i + 1}. {g.data.title}</a></li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Guides ({topicGuides.length})</h2>
+        <a href={`/guides/?topic=${topic.id}`} class="btn">Filter in Library →</a>
+      </div>
+      <div class="card-grid">
+        {topicGuides.map((g) => <GuideCard guide={g} />)}
+      </div>
+    </div>
+  </section>
+
+  {topicVideos.length > 0 && (
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Related Videos ({topicVideos.length})</h2>
+          <a href={`/videos/?topic=${topic.id}`} class="btn">View in Video Archive →</a>
+        </div>
+        <div class="video-list-compact">
+          {topicVideos.map((v) => (
+            <article class="surface-card video-row">
+              <div class="video-row-info">
+                <h3>
+                  <a href={v.url} target="_blank" rel="noopener noreferrer">{v.title}</a>
+                </h3>
+                {v.summary && <p class="muted" style="font-size: 0.88rem;">{v.summary}</p>}
+                <div class="video-row-meta">
+                  <span class="muted">{v.published}</span>
+                  {v.githubRepo && (
+                    <a href={`https://github.com/${v.githubRepo}`} target="_blank" rel="noopener noreferrer" class="badge badge-gold">
+                      GitHub ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+              <div class="video-row-actions">
+                {v.guideSlug ? (
+                  <a href={`/guides/${v.guideSlug}/`} class="btn btn-primary">Read Guide →</a>
+                ) : (
+                  <a href={v.url} target="_blank" rel="noopener noreferrer" class="btn">Watch ↗</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-8) var(--space-8);
+    border-block-end: 1px solid var(--border-subtle);
+    background-color: var(--bg-subtle);
+    border-block-start: 3px solid var(--topic-accent);
+  }
+
+  .topic-crumb {
+    font-size: 0.88rem;
+    margin-block-end: var(--space-4);
+  }
+
+  .topic-hero-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .topic-hero-icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 3.1rem;
+    block-size: 3.1rem;
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in oklab, var(--topic-accent) 15%, transparent);
+    color: var(--topic-accent);
+    border: 1px solid color-mix(in oklab, var(--topic-accent) 36%, transparent);
+    flex-shrink: 0;
+  }
+
+  .playlist-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-block-start: var(--space-5);
+  }
+
+  .series-mini {
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-3);
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+  }
+
+  .series-mini a:any-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+
+  .series-mini a:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .section-alt {
+    background-color: var(--bg-subtle);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .video-list-compact {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .video-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .video-row-info {
+    flex: 1 1 20rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .video-row-info h3 {
+    font-size: 1rem;
+  }
+
+  .video-row-info h3 a:any-link {
+    color: var(--text-heading);
+    text-decoration: none;
+  }
+
+  .video-row-info h3 a:hover {
+    color: var(--accent-primary);
+  }
+
+  .video-row-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.8rem;
+  }
+</style>

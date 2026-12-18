@@ -1,0 +1,567 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { TOPICS_BY_ID } from '../data/topics';
+import {
+  DIFFICULTY_LABELS,
+  GUIDE_TYPE_LABELS,
+  SOURCE_TYPE_LABELS,
+  estimateReadingTime,
+  formatDate,
+  slugifyTag,
+} from '../data/site';
+import GuideSidebar from '../components/GuideSidebar.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import YouTubeEmbed from '../components/YouTubeEmbed.astro';
+import SeriesNav from '../components/SeriesNav.astro';
+import GuideCard from '../components/GuideCard.astro';
+
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+  headings: Heading[];
+  allGuides: CollectionEntry<'guides'>[];
+}
+
+const { guide, headings, allGuides } = Astro.props;
+const { data } = guide;
+const topic = TOPICS_BY_ID[data.topic];
+const readingMinutes = estimateReadingTime(guide.body);
+
+const seriesGuides = data.series
+  ? allGuides.filter((g) => g.data.series?.id === data.series?.id)
+  : [];
+
+const relatedGuides = allGuides
+  .filter((g) => g.id !== guide.id)
+  .map((g) => {
+    let score = 0;
+    if (g.data.topic === data.topic) score += 3;
+    if (data.series && g.data.series?.id === data.series.id) score += 4;
+    const sharedTags = g.data.tags.filter((t) => data.tags.includes(t)).length;
+    score += sharedTags * 2;
+    return { guide: g, score };
+  })
+  .filter((x) => x.score > 0)
+  .sort((a, b) => b.score - a.score || b.guide.data.pubDate.valueOf() - a.guide.data.pubDate.valueOf())
+  .slice(0, 3)
+  .map((x) => x.guide);
+
+const tocCount = headings.filter((h) => h.depth >= 2 && h.depth <= 3).length;
+---
+
+<BaseLayout title={data.title} description={data.description} type="article">
+  <div class="container guide-shell">
+    <aside class="guide-left" aria-label="Guide directory">
+      <div class="guide-sticky">
+        <GuideSidebar guides={allGuides} currentSlug={guide.id} currentTopic={data.topic} />
+      </div>
+    </aside>
+
+    <div class="guide-center">
+      <!-- Mobile collapsible navigation / TOC -->
+      <div class="mobile-guide-controls">
+        <details class="mobile-panel">
+          <summary>Browse Topic Guides</summary>
+          <div class="mobile-panel-body">
+            <GuideSidebar guides={allGuides} currentSlug={guide.id} currentTopic={data.topic} />
+          </div>
+        </details>
+        {tocCount > 0 && (
+          <details class="mobile-panel">
+            <summary>On This Page ({tocCount})</summary>
+            <div class="mobile-panel-body">
+              <TableOfContents headings={headings} />
+            </div>
+          </details>
+        )}
+      </div>
+
+      <article class="guide-article" data-pagefind-body>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/guides/">Guides</a></li>
+            <li><a href={`/topics/${topic.id}/`}>{topic.shortName}</a></li>
+            <li aria-current="page"><span>{data.title}</span></li>
+          </ol>
+        </nav>
+
+        <header class="guide-header">
+          <div class="guide-meta-row">
+            <a href={`/topics/${topic.id}/`} class="badge badge-accent">{topic.name}</a>
+            <span class={`badge badge-${data.difficulty}`}>{DIFFICULTY_LABELS[data.difficulty]}</span>
+            <span class="badge">{GUIDE_TYPE_LABELS[data.type]}</span>
+            <span class={`badge ${data.sourceType === 'github-repo' ? 'badge-gold' : ''}`}>
+              {SOURCE_TYPE_LABELS[data.sourceType]}
+            </span>
+          </div>
+
+          <h1 id="main-content" tabindex="-1" class="guide-title">{data.title}</h1>
+          <p class="guide-desc">{data.description}</p>
+
+          <div class="guide-byline">
+            <span>Published <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time></span>
+            {data.updatedDate && (
+              <span>· Updated <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time></span>
+            )}
+            <span>· ~{readingMinutes} min read</span>
+          </div>
+
+          <div class="guide-actions-bar">
+            {data.youtubeId && (
+              <a
+                href={`https://www.youtube.com/watch?v=${data.youtubeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Watch Video ↗
+              </a>
+            )}
+            {data.githubRepo && (
+              <a
+                href={`https://github.com/${data.githubRepo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold"
+              >
+                GitHub Repo ↗
+              </a>
+            )}
+            {data.githubGist && (
+              <a
+                href={data.githubGist}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+              >
+                GitHub Gist ↗
+              </a>
+            )}
+          </div>
+
+          {data.hardware.length > 0 && (
+            <div class="hardware-strip" aria-label="Hardware and tools covered">
+              <span class="hardware-label">Hardware / Stack</span>
+              <ul class="hardware-list">
+                {data.hardware.map((item) => <li class="badge">{item}</li>)}
+              </ul>
+            </div>
+          )}
+        </header>
+
+        {data.youtubeId && (
+          <YouTubeEmbed videoId={data.youtubeId} title={data.title} />
+        )}
+
+        <div class="prose" id="guide-prose">
+          <slot />
+        </div>
+
+        {data.relatedVideos.length > 0 && (
+          <section class="related-videos-box" aria-label="Related videos">
+            <h2>Related Videos in This Guide</h2>
+            <ul class="related-videos-list">
+              {data.relatedVideos.map((v) => (
+                <li>
+                  <a
+                    href={`https://www.youtube.com/watch?v=${v.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span class="rv-badge" aria-hidden="true">▶</span>
+                    <span>{v.title}</span>
+                    <span class="rv-ext" aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {data.series && seriesGuides.length > 1 && (
+          <SeriesNav
+            seriesId={data.series.id}
+            seriesTitle={data.series.title}
+            items={seriesGuides}
+            currentSlug={guide.id}
+          />
+        )}
+
+        {data.tags.length > 0 && (
+          <footer class="guide-tags-footer">
+            <span class="tags-label">Tags</span>
+            <ul class="tags-list">
+              {data.tags.map((tag) => (
+                <li>
+                  <a href={`/tags/${slugifyTag(tag)}/`} class="tag-chip">#{tag}</a>
+                </li>
+              ))}
+            </ul>
+          </footer>
+        )}
+      </article>
+
+      {relatedGuides.length > 0 && (
+        <section class="related-guides" aria-label="Related guides">
+          <div class="section-header" style="margin-block-end: var(--space-4);">
+            <h2>Related Guides</h2>
+            <a href={`/topics/${topic.id}/`}>More in {topic.shortName} →</a>
+          </div>
+          <div class="card-grid">
+            {relatedGuides.map((g) => <GuideCard guide={g} compact />)}
+          </div>
+        </section>
+      )}
+    </div>
+
+    <aside class="guide-right" aria-label="Table of contents">
+      <div class="guide-sticky">
+        <TableOfContents headings={headings} />
+      </div>
+    </aside>
+  </div>
+
+  <div id="copy-live-region" class="visually-hidden" aria-live="polite"></div>
+</BaseLayout>
+
+<style>
+  .guide-shell {
+    display: grid;
+    grid-template-columns: minmax(14rem, 16.5rem) minmax(0, 1fr) minmax(12rem, 14.5rem);
+    gap: var(--space-8);
+    padding-block: var(--space-6) var(--space-12);
+    align-items: start;
+  }
+
+  .guide-sticky {
+    position: sticky;
+    inset-block-start: calc(var(--header-height) + var(--space-6));
+    max-block-size: calc(100dvh - var(--header-height) - var(--space-10));
+    overflow-y: auto;
+    padding-inline-end: var(--space-2);
+    scrollbar-width: thin;
+  }
+
+  .mobile-guide-controls {
+    display: none;
+    gap: var(--space-3);
+    margin-block-end: var(--space-5);
+  }
+
+  .mobile-panel {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .mobile-panel summary {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-heading);
+    cursor: pointer;
+  }
+
+  .mobile-panel-body {
+    margin-block-start: var(--space-3);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 78rem) {
+    .guide-shell {
+      grid-template-columns: minmax(13.5rem, 16rem) minmax(0, 1fr);
+    }
+
+    .guide-right {
+      display: none;
+    }
+
+    .mobile-guide-controls {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .guide-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .guide-left {
+      display: none;
+    }
+  }
+
+  /* Breadcrumbs */
+  .breadcrumbs ol {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-block-end: var(--space-4);
+  }
+
+  .breadcrumbs li:not(:last-child)::after {
+    content: '/';
+    margin-inline-start: 0.5rem;
+    opacity: 0.55;
+  }
+
+  .breadcrumbs a:any-link {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:any-link:hover {
+    color: var(--accent-primary);
+    text-decoration: underline;
+  }
+
+  .breadcrumbs li[aria-current='page'] span {
+    color: var(--text-secondary);
+  }
+
+  /* Guide Header */
+  .guide-header {
+    padding-block-end: var(--space-6);
+    border-block-end: 1px solid var(--border-subtle);
+    margin-block-end: var(--space-6);
+  }
+
+  .guide-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-block-end: var(--space-4);
+  }
+
+  .guide-meta-row a.badge {
+    text-decoration: none;
+  }
+
+  .guide-title {
+    margin-block-end: var(--space-3);
+  }
+
+  .guide-desc {
+    font-size: 1.08rem;
+    color: var(--text-secondary);
+    max-inline-size: 65ch;
+    line-height: 1.55;
+  }
+
+  .guide-byline {
+    margin-block-start: var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .guide-actions-bar {
+    margin-block-start: var(--space-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .hardware-strip {
+    margin-block-start: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .hardware-label {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .hardware-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  /* Related Videos */
+  .related-videos-box {
+    margin-block-start: var(--space-8);
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .related-videos-box h2 {
+    font-size: 1.15rem;
+    margin-block-end: var(--space-3);
+  }
+
+  .related-videos-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .related-videos-list a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .related-videos-list a:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--bg-surface-hover);
+    color: var(--accent-primary);
+  }
+
+  .rv-badge {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.7rem;
+    block-size: 1.7rem;
+    border-radius: 50%;
+    background-color: var(--accent-gold-bg);
+    color: var(--accent-gold);
+    font-size: 0.72rem;
+    flex-shrink: 0;
+  }
+
+  .rv-ext {
+    margin-inline-start: auto;
+    color: var(--text-muted);
+  }
+
+  /* Tags Footer */
+  .guide-tags-footer {
+    margin-block-start: var(--space-8);
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .tags-label {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .tags-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  /* Related Guides */
+  .related-guides {
+    margin-block-start: var(--space-10);
+    padding-block-start: var(--space-8);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+</style>
+
+<script>
+  const prose = document.getElementById('guide-prose');
+  const liveRegion = document.getElementById('copy-live-region');
+
+  if (prose) {
+    // Wrap tables in keyboard-scrollable responsive wrapper
+    prose.querySelectorAll('table').forEach((table, idx) => {
+      if (table.parentElement?.classList.contains('table-wrapper')) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-wrapper';
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute('role', 'region');
+      const caption = table.querySelector('caption')?.textContent?.trim();
+      wrapper.setAttribute('aria-label', caption || `Reference table ${idx + 1}`);
+      table.before(wrapper);
+      wrapper.appendChild(table);
+    });
+
+    // Wrap code blocks with accessible region + language label + copy button
+    prose.querySelectorAll('pre').forEach((pre, idx) => {
+      if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block-wrapper';
+
+      const lang =
+        pre.getAttribute('data-language') ||
+        pre.querySelector('code')?.className.match(/language-([\w-]+)/)?.[1] ||
+        'text';
+
+      const bar = document.createElement('div');
+      bar.className = 'code-block-bar';
+
+      const langSpan = document.createElement('span');
+      langSpan.textContent = lang;
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'copy-code-btn';
+      copyBtn.setAttribute('aria-label', `Copy ${lang} code block ${idx + 1}`);
+      copyBtn.textContent = 'Copy';
+
+      copyBtn.addEventListener('click', async () => {
+        const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = '✓ Copied';
+          if (liveRegion) liveRegion.textContent = 'Code copied to clipboard.';
+        } catch {
+          copyBtn.textContent = 'Copy failed';
+          if (liveRegion) liveRegion.textContent = 'Unable to copy code.';
+        }
+        window.setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+        }, 1800);
+      });
+
+      pre.tabIndex = 0;
+      pre.setAttribute('role', 'region');
+      pre.setAttribute('aria-label', `${lang} code snippet ${idx + 1}`);
+
+      bar.append(langSpan, copyBtn);
+      pre.before(wrapper);
+      wrapper.append(bar, pre);
+    });
+  }
+</script>
