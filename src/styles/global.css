@@ -122,9 +122,9 @@
     --status-danger: light-dark(#a41e35, #fb7185);
 
     /* Shadows */
-    --shadow-sm: light-dark(0 1px 2px rgba(20, 23, 42, 0.06), 0 1px 3px rgba(0, 0, 0, 0.35));
-    --shadow-md: light-dark(0 6px 20px rgba(20, 23, 42, 0.08), 0 8px 28px rgba(0, 0, 0, 0.45));
-    --shadow-lg: light-dark(0 16px 40px rgba(20, 23, 42, 0.12), 0 18px 48px rgba(0, 0, 0, 0.55));
+    --shadow-sm: 0 1px 3px light-dark(rgba(20, 23, 42, 0.07), rgba(0, 0, 0, 0.38));
+    --shadow-md: 0 8px 24px light-dark(rgba(20, 23, 42, 0.08), rgba(0, 0, 0, 0.45));
+    --shadow-lg: 0 18px 44px light-dark(rgba(20, 23, 42, 0.12), rgba(0, 0, 0, 0.55));
 
     /* Spacing & Layout */
     --space-1: 0.25rem;

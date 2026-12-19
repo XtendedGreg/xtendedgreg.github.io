@@ -243,14 +243,14 @@ const seriesList = Array.from(seriesMap.values()).map((s) => ({
   }
 
   .hero-maze {
+    --hero-grid-line: light-dark(rgba(0, 101, 130, 0.055), rgba(34, 211, 238, 0.055));
     position: absolute;
     inset: 0;
-    opacity: light-dark(0.08, 0.14);
     background-image:
-      linear-gradient(to right, var(--accent-primary) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--accent-primary) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 35%, transparent 100%);
+      linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 75% 65% at 65% 35%, #000 15%, transparent 85%);
     pointer-events: none;
   }
 
